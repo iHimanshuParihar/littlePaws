@@ -1,94 +1,228 @@
-<mat-toolbar class="toolbar-container">
-  <button mat-icon-button (click)="toggleSideNav()">
-    <mat-icon>menu</mat-icon>
-  </button>
-  <span style="font-family: Ubuntu">
-    <a routerLink="/home">little<span style="color: black">Paws</span></a></span
-  >
-  <div class="login-notification-buttons">
-    <div
-      [matBadge]="numberOfNotification"
-      matBadgeOverlap="false"
-      matBadgeSize="small"
-      matBadgeColor="warn"
-      class="notification-icon"
-      *ngIf="isUserLoggedIn"
-    >
-      <fa-icon [icon]="faBell" (click)="openNotificationsDialog()"></fa-icon>
-    </div>
-    <button mat-icon-button [matMenuTriggerFor]="menu">
-      <mat-icon>account_circle</mat-icon>
-    </button>
-  </div>
-  <mat-menu #menu="matMenu">
-    <button class="login-signup-button" mat-menu-item *ngIf="!isUserLoggedIn">
-      <a routerLink="/sign-up">Sign-up/Login</a>
-    </button>
-    <button
-      class="login-signup-button"
-      mat-menu-item
-      *ngIf="isUserLoggedIn"
-      (click)="logout()"
-    >
-      logout
-    </button>
-  </mat-menu>
-</mat-toolbar>
+<header class="lp-navbar-wrap" [class.scrolled]="isScrolled">
+  <mat-toolbar class="lp-navbar">
+    <div class="lp-navbar-inner">
+      <!-- Left: Mobile trigger + Brand -->
+      <div class="lp-nav-left">
+        <button
+          mat-icon-button
+          class="lp-mobile-toggle"
+          (click)="toggleSideNav()"
+          aria-label="Open navigation menu"
+        >
+          <mat-icon>{{ opened ? 'close' : 'menu' }}</mat-icon>
+        </button>
 
-<mat-sidenav-container [ngStyle]="{ position: opened ? 'fixed' : 'relative' }">
+        <a routerLink="/home" class="lp-brand">
+          <span class="lp-brand-mark" aria-hidden="true">
+            <img src="assets/images/paws.svg" alt="" />
+          </span>
+          <span class="lp-brand-wordmark">
+            <span class="lp-brand-text">little<strong>Paws</strong></span>
+            <span class="lp-brand-sub">Pet Sanctuary</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Center: Elevated Pill Navigation Dock -->
+      <nav class="lp-nav-links" aria-label="Primary navigation">
+        <a routerLink="/home" routerLinkActive="active">Home</a>
+        <a routerLink="/about-us" routerLinkActive="active">About</a>
+        <a routerLink="/petcare" routerLinkActive="active">Pet Care</a>
+        <a routerLink="/faq" routerLinkActive="active">FAQ</a>
+        <a routerLink="/contact-us" routerLinkActive="active">Contact</a>
+        <a
+          routerLink="/all-pets"
+          routerLinkActive="active"
+          *ngIf="isUserLoggedIn"
+          class="lp-nav-highlight"
+        >
+          <mat-icon class="lp-nav-mini-icon">pets</mat-icon>
+          <span>Adopt</span>
+        </a>
+      </nav>
+
+      <!-- Right: Action Buttons, Notifications & Account -->
+      <div class="lp-nav-right">
+        <a
+          *ngIf="isUserLoggedIn"
+          routerLink="/put-for-adoption"
+          class="lp-list-cta"
+        >
+          <mat-icon>add</mat-icon>
+          <span>List a Pet</span>
+        </a>
+
+        <button
+          *ngIf="isUserLoggedIn"
+          type="button"
+          class="lp-icon-btn"
+          [class.has-unread]="hasUnread"
+          (click)="openNotificationsDialog()"
+          aria-label="Notifications"
+          title="Notifications"
+        >
+          <mat-icon class="lp-bell-icon">notifications_none</mat-icon>
+          <span *ngIf="hasUnread" class="lp-notif-badge">
+            {{ numberOfNotification }}
+          </span>
+        </button>
+
+        <a *ngIf="!isUserLoggedIn" routerLink="/sign-up" class="lp-nav-cta">
+          <span>Sign in</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+        <button
+          *ngIf="isUserLoggedIn"
+          type="button"
+          class="lp-account-btn"
+          [matMenuTriggerFor]="menu"
+          aria-label="Account menu"
+        >
+          <span class="lp-avatar-circle">{{ userInitial }}</span>
+          <span class="lp-account-email">{{ displayName }}</span>
+          <mat-icon class="lp-chevron">expand_more</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <mat-menu #menu="matMenu" class="lp-account-menu" xPosition="before">
+      <div class="lp-menu-user" *ngIf="isUserLoggedIn">
+        <span class="lp-menu-avatar">{{ userInitial }}</span>
+        <div class="lp-menu-meta">
+          <span class="lp-menu-label">Signed in as</span>
+          <strong>{{ email }}</strong>
+        </div>
+      </div>
+
+      <button mat-menu-item routerLink="/all-pets" *ngIf="isUserLoggedIn">
+        <mat-icon>pets</mat-icon>
+        <span>Browse Pets</span>
+      </button>
+      <button mat-menu-item routerLink="/put-for-adoption" *ngIf="isUserLoggedIn">
+        <mat-icon>add_circle_outline</mat-icon>
+        <span>List a Pet</span>
+      </button>
+      <button mat-menu-item *ngIf="isUserLoggedIn" (click)="openNotificationsDialog()">
+        <mat-icon>notifications_none</mat-icon>
+        <span>Notifications</span>
+        <span *ngIf="hasUnread" class="lp-menu-pill">{{ numberOfNotification }}</span>
+      </button>
+      <button mat-menu-item routerLink="/petcare">
+        <mat-icon>vaccines</mat-icon>
+        <span>Pet Care &amp; Vaccines</span>
+      </button>
+      <button mat-menu-item routerLink="/faq">
+        <mat-icon>help_outline</mat-icon>
+        <span>Help &amp; FAQ</span>
+      </button>
+
+      <div class="lp-menu-divider" *ngIf="isUserLoggedIn"></div>
+
+      <button mat-menu-item *ngIf="!isUserLoggedIn" routerLink="/sign-up">
+        <mat-icon>login</mat-icon>
+        <span>Sign up / Login</span>
+      </button>
+      <button mat-menu-item *ngIf="isUserLoggedIn" (click)="logout()" class="lp-menu-logout">
+        <mat-icon>logout</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+</header>
+
+<mat-sidenav-container class="lp-shell" [ngStyle]="{ position: opened ? 'fixed' : 'relative' }">
   <mat-sidenav
-    [style.marginTop.px]="64"
+    class="lp-drawer"
+    [style.marginTop.px]="72"
     fixedInViewport="true"
     #sidenav
     role="navigation"
     mode="over"
     [(opened)]="opened"
   >
-    <ul>
-      <a class="user-email" *ngIf="isUserLoggedIn"
-        ><li>
-          <fa-icon [icon]="faUser"></fa-icon>
-          <div>{{ email }}</div>
-        </li></a
-      >
-      <a routerLink="/home"
-        ><li (click)="toggleSideNav()">
-          <fa-icon [icon]="faHouseChimneyWindow"></fa-icon>Home
-        </li>
-      </a>
-      <a routerLink="/about-us"
-        ><li (click)="toggleSideNav()">
-          <fa-icon [icon]="faUsers"></fa-icon>About us
-        </li></a
-      >
-      <a routerLink="/contact-us"
-        ><li (click)="toggleSideNav()">
-          <fa-icon [icon]="faPhone"></fa-icon>Contact
-        </li></a
-      >
-      <a routerLink="/faq">
-        <li (click)="toggleSideNav()">
-          <fa-icon [icon]="faQuestion"></fa-icon>faq
-        </li>
-      </a>
-      <a routerLink="/all-pets" *ngIf="isUserLoggedIn">
-        <li (click)="toggleSideNav()">
-          <fa-icon [icon]="faCat"></fa-icon>Adopt
-        </li>
-      </a>
-
-      <a routerLink="/put-for-adoption" *ngIf="isUserLoggedIn">
-        <li (click)="toggleSideNav()">
-          <fa-icon [icon]="faShieldDog"></fa-icon>Put-For-Adoption
-        </li>
-      </a>
-    </ul>
-  </mat-sidenav>
-  <mat-sidenav-content role="main" class="sidenav-content-container">
-    <div class="side-nav-content-container">
-      <div class="router-outlet-container">
-        <router-outlet></router-outlet>
+    <div class="lp-drawer-user" *ngIf="isUserLoggedIn">
+      <div class="lp-drawer-avatar">{{ userInitial }}</div>
+      <div class="lp-drawer-meta">
+        <span>Welcome back</span>
+        <strong>{{ email }}</strong>
       </div>
+    </div>
+
+    <div class="lp-drawer-section-label">Explore</div>
+    <ul class="lp-drawer-list">
+      <li (click)="toggleSideNav()">
+        <a routerLink="/home" routerLinkActive="active">
+          <mat-icon>home</mat-icon>
+          <span>Home</span>
+        </a>
+      </li>
+      <li (click)="toggleSideNav()">
+        <a routerLink="/about-us" routerLinkActive="active">
+          <mat-icon>groups</mat-icon>
+          <span>About Us</span>
+        </a>
+      </li>
+      <li (click)="toggleSideNav()">
+        <a routerLink="/petcare" routerLinkActive="active">
+          <mat-icon>vaccines</mat-icon>
+          <span>Pet Care &amp; Vaccines</span>
+        </a>
+      </li>
+      <li (click)="toggleSideNav()">
+        <a routerLink="/faq" routerLinkActive="active">
+          <mat-icon>help_outline</mat-icon>
+          <span>FAQ</span>
+        </a>
+      </li>
+      <li (click)="toggleSideNav()">
+        <a routerLink="/contact-us" routerLinkActive="active">
+          <mat-icon>mail_outline</mat-icon>
+          <span>Contact</span>
+        </a>
+      </li>
+    </ul>
+
+    <ng-container *ngIf="isUserLoggedIn">
+      <div class="lp-drawer-section-label">Community</div>
+      <ul class="lp-drawer-list">
+        <li (click)="toggleSideNav()">
+          <a routerLink="/all-pets" routerLinkActive="active">
+            <mat-icon>pets</mat-icon>
+            <span>Adopt a Pet</span>
+          </a>
+        </li>
+        <li (click)="toggleSideNav()">
+          <a routerLink="/put-for-adoption" routerLinkActive="active">
+            <mat-icon>add_circle_outline</mat-icon>
+            <span>List a Pet</span>
+          </a>
+        </li>
+        <li (click)="openNotificationsDialog(); toggleSideNav()">
+          <button type="button" class="lp-drawer-action">
+            <mat-icon>notifications_none</mat-icon>
+            <span>Notifications</span>
+            <span *ngIf="hasUnread" class="lp-drawer-badge">{{ numberOfNotification }}</span>
+          </button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <div class="lp-drawer-footer">
+      <a *ngIf="!isUserLoggedIn" routerLink="/sign-up" (click)="toggleSideNav()" class="lp-btn-primary lp-drawer-cta">
+        Sign up / Login
+      </a>
+      <button *ngIf="isUserLoggedIn" type="button" (click)="logout(); toggleSideNav()" class="lp-btn-secondary lp-drawer-cta">
+        Log out
+      </button>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content role="main" class="lp-main-content">
+    <div class="lp-page-wrap">
+      <main class="lp-router-outlet">
+        <router-outlet></router-outlet>
+      </main>
       <app-footer></app-footer>
     </div>
   </mat-sidenav-content>

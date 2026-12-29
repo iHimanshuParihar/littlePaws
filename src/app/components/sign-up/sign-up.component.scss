@@ -1,91 +1,255 @@
-@use "../../../colors" as v;
 ::ng-deep {
-  .mat-tab-group {
+  .lp-auth-card .mat-tab-label-content {
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: var(--lp-font-sans);
   }
-  .mat-tab-label-content {
-    font-size: 1.2em;
-    font-family: "Ubuntu";
-  }
-  .mat-tab-header {
+  .lp-auth-card .mat-tab-header {
     border-bottom: none !important;
   }
-  .mat-tab-labels {
-    border-radius: 30px;
-    -moz-border-radius: 30px;
-    overflow-wrap: anywhere;
-    -webkit-backface-visibility: hidden;
-    -moz-backface-visibility: hidden;
-    -webkit-transform: translate3d(0, 0, 0);
-    -webkit-border-radius: 30px;
-    border: 1px solid lightGray;
+  .lp-auth-card .mat-tab-labels {
+    border-radius: 999px;
+    background: var(--lp-bg-soft);
+    border: 1px solid var(--lp-border);
+    padding: 4px;
     overflow: hidden;
   }
-  .mat-ink-bar {
+  .lp-auth-card .mat-tab-label {
+    border-radius: 999px;
+    height: 40px !important;
+    opacity: 1 !important;
+    color: var(--lp-ink-soft);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .lp-auth-card .mat-ink-bar {
     display: none;
   }
-  .mat-tab-label-active {
-    background: map-get(v.$blue-palette, 700);
-    color: white;
+  .lp-auth-card .mat-tab-label-active {
+    background: var(--lp-ink) !important;
+    color: #ffffff !important;
     opacity: 1 !important;
   }
-  .mat-tab-body-content {
+  .lp-auth-card .mat-tab-body-content {
+    overflow: visible !important;
+  }
+}
+
+.lp-auth-page {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 72px;
+}
+
+.lp-auth-shell {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--lp-surface);
+  border: 1px solid var(--lp-border);
+  box-shadow: var(--lp-shadow-lg);
+}
+
+@media (min-width: 860px) {
+  .lp-auth-shell {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+.lp-auth-brand {
+  background: linear-gradient(155deg, #2c5e4f 0%, #19372e 100%);
+  color: #ffffff;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+
+  h1 {
+    font-family: var(--lp-font-serif);
+    font-size: clamp(28px, 3.4vw, 38px);
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 28px 0 14px;
+  }
+
+  p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.lp-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lp-font-serif);
+  font-size: 22px;
+  color: #ffffff !important;
+
+  strong {
+    color: #f4b79e;
+  }
+}
+
+.lp-auth-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    filter: brightness(0) invert(1);
+  }
+}
+
+.lp-auth-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
     display: flex;
-    flex-direction: column;
-    margin-top: 20px;
-    height: fit-content;
-  }
-  .mat-tab-body {
-    height: fit-content;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
   }
 }
 
-.sign-up-container {
-  /* position: absolute; */
-  /* width: 100%; */
-  /* height: fit-content; */
-  /* display: flex; */
-  /* justify-content: center; */
+.lp-perk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f4b79e;
+  flex-shrink: 0;
 }
 
-.sign-up-sub-container {
-  -webkit-backdrop-filter: blur(7px) !important;
-  backdrop-filter: blur(7px) !important;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid lightgray;
-  border-radius: 4px;
-  margin-top: 10px;
-  padding: 30px;
-  position: relative;
-  top: 100px;
-  width: 400px;
+.lp-auth-card {
+  padding: 36px 32px;
+  background: var(--lp-surface);
 }
+
+@media (max-width: 520px) {
+  .lp-auth-brand {
+    padding: 28px 22px;
+  }
+  .lp-auth-card {
+    padding: 28px 20px;
+  }
+}
+
+.lp-auth-tab-body {
+  padding-top: 24px;
+}
+
+.lp-auth-heading {
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 13.5px;
+    color: var(--lp-muted);
+  }
+}
+
 .sign-up-form {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-}
-.sign-up-terms {
-  font-family: "Ubuntu";
-  text-align: right;
-  font-size: 13px;
-  color: map-get(v.$blue-grey-palette, 700);
-  font-weight: 100;
-  padding: 10px;
-  text-decoration: underline;
-  cursor: pointer;
+  gap: 6px;
 }
 
-@media only screen and (max-width: 550px) {
-  ::ng-deep .custom .mat-tab-body-content {
-    min-width: 85vw;
-  }
-  .sign-up-sub-container {
-    width: 100vw;
-    padding: 10px;
+.lp-input-icon {
+  color: var(--lp-muted);
+  margin-right: 8px;
+  font-size: 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.lp-auth-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: var(--lp-primary) !important;
+  box-shadow: 0 10px 22px -10px rgba(217, 107, 67, 0.7) !important;
+}
+
+.lp-demo-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--lp-border);
   }
 }
-@media only screen and (min-width: 550px) {
-  ::ng-deep .custom .mat-tab-body-content {
-    min-width: 400px;
+
+.lp-demo-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--lp-primary);
+  background: var(--lp-primary-soft);
+  color: var(--lp-primary);
+  font-family: var(--lp-font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
   }
+
+  &:hover {
+    background: var(--lp-primary);
+    border-style: solid;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+}
+
+.sign-up-terms {
+  text-align: center;
+  font-size: 12px;
+  color: var(--lp-muted);
+  padding-top: 12px;
 }

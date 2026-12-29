@@ -1,168 +1,244 @@
-<div class="home-page-main-container" style="">
-  <div class="image-carousel">
-    <carousel
-      style="border-radius: 10px"
-      [counter]="true"
-      [autoplay]="true"
-      [dots]="true"
-      [cellsToShow]="1"
-      [height]="carouselHeight"
-      [width]="carouselWidth"
-      arrowsTheme="light"
-    >
-      <div class="carousel-cell">
-        <img [src]="image_4" />
-      </div>
-      <div class="carousel-cell">
-        <img [src]="image_1" />
-      </div>
-      <div class="carousel-cell">
-        <img [src]="image_2" />
-      </div>
-      <div class="carousel-cell">
-        <img [src]="image_3" />
-      </div>
-    </carousel>
-  </div>
-  <div class="home-page-section-two">
-    <div class="col-md-4 sec1 fadeInUp">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="sec1-icon">
-            <i class="fa fa-home"></i>
+<div class="lp-home">
+  <!-- ── Split Editorial Hero ─────────────────────────────────────────────── -->
+  <section class="lp-hero lp-reveal">
+    <div class="lp-hero-grid">
+      <div class="lp-hero-copy">
+        <span class="lp-eyebrow">Community Pet Adoption · India</span>
+        <h1>
+          Every paw deserves a <em>loving</em> home.
+        </h1>
+        <p class="lp-hero-sub">
+          littlePaws connects compassionate families directly with neighbourhood rescues and pet guardians — removing unnecessary barriers so more animals find safe, lasting shelter.
+        </p>
+
+        <div class="lp-hero-actions">
+          <a routerLink="/sign-up" class="lp-btn-primary">
+            Adopt a Companion
+          </a>
+          <a routerLink="/petcare" class="lp-btn-secondary">
+            Pet Care &amp; Vaccines
+          </a>
+        </div>
+
+        <div class="lp-hero-stats">
+          <div>
+            <strong>1,478</strong>
+            <span>Strays lost daily on Indian roads</span>
+          </div>
+          <div>
+            <strong>2035</strong>
+            <span>Our zero-homeless-pet goal</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Direct owner-to-adopter connection</span>
           </div>
         </div>
+      </div>
 
-        <div class="col-md-8">
-          <h3>Re Home</h3>
-          <p>littlePaws helps to find a shelter for homeless pet.</p>
+      <div class="lp-hero-media">
+        <div class="lp-carousel-frame">
+          <carousel
+            [counter]="true"
+            [autoplay]="true"
+            [dots]="true"
+            [cellsToShow]="1"
+            [height]="carouselHeight"
+            [width]="carouselWidth"
+            arrowsTheme="light"
+          >
+            <div class="carousel-cell lp-banner-slide" *ngFor="let slide of heroSlides">
+              <img [src]="slide.image" [alt]="slide.title" />
+              <div class="lp-slide-scrim"></div>
+              <div class="lp-slide-caption">
+                <span class="lp-slide-eyebrow">{{ slide.eyebrow }}</span>
+                <h3>{{ slide.title }}</h3>
+                <div class="lp-slide-fact">
+                  <mat-icon>{{ slide.icon }}</mat-icon>
+                  <span>{{ slide.fact }}</span>
+                </div>
+              </div>
+            </div>
+          </carousel>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="col-md-4 sec1 fadeInDown">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="sec1-icon">
-            <i class="fa fa-plus"></i>
+  <!-- ── Three Pillars ────────────────────────────────────────────────────── -->
+  <section class="lp-section">
+    <div class="lp-pillars">
+      <article class="lp-pillar-card">
+        <div class="lp-pillar-icon terracotta">
+          <i class="fa fa-home"></i>
+        </div>
+        <h3>Re-Home Safely</h3>
+        <p>List rescued or foster pets in minutes and connect with caring adopters right in your neighbourhood.</p>
+      </article>
+
+      <article class="lp-pillar-card">
+        <div class="lp-pillar-icon sage">
+          <i class="fa fa-heart"></i>
+        </div>
+        <h3>Direct Adoption</h3>
+        <p>Talk directly with pet guardians and saviours — no endless gatekeeping or opaque shelter queues.</p>
+      </article>
+
+      <article class="lp-pillar-card" routerLink="/petcare" role="button" tabindex="0">
+        <div class="lp-pillar-icon dark">
+          <i class="fa fa-hospital"></i>
+        </div>
+        <h3>Pet Care &amp; Vaccines</h3>
+        <p>Access clear vaccination schedules and everyday care essentials for your new dog or cat.</p>
+        <span class="lp-pillar-link">Explore Pet Care →</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Featured Sample Companions (Dogs, Cats & Other Animals) ──────────── -->
+  <section class="lp-section lp-featured-section">
+    <div class="lp-featured-head">
+      <div>
+        <span class="lp-eyebrow">Meet Our Companions</span>
+        <h2>Featured Pets Waiting for Homes</h2>
+        <p>Sample dogs, cats, and small animals ready to meet loving families.</p>
+      </div>
+
+      <div class="lp-pet-tabs" role="tablist" aria-label="Filter featured pets">
+        <button
+          *ngFor="let tab of featuredTabs"
+          type="button"
+          class="lp-pet-tab"
+          [class.active]="selectedCategory === tab.value"
+          (click)="selectedCategory = tab.value"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="lp-featured-grid">
+      <article
+        *ngFor="let pet of filteredFeaturedPets"
+        class="lp-feat-card"
+        (click)="openPetDialog(pet)"
+        role="button"
+        tabindex="0"
+      >
+        <div class="lp-feat-media">
+          <img [src]="pet.petPictureURL" [alt]="pet.name + ' - ' + pet.breed" />
+          <span class="lp-feat-badge">{{ pet.catOrDog | titlecase }}</span>
+        </div>
+        <div class="lp-feat-body">
+          <div class="lp-feat-top">
+            <h3>{{ pet.name }}</h3>
+            <span class="lp-feat-gender">{{ pet.gender }}</span>
+          </div>
+          <p class="lp-feat-breed">{{ pet.breed }}</p>
+          <div class="lp-feat-meta">
+            <span>{{ pet.location }}</span>
+            <span class="lp-feat-dot">·</span>
+            <span>{{ formatAge(pet.ageInYear, pet.ageInMonth) }}</span>
           </div>
         </div>
-
-        <div class="col-md-8">
-          <h3>Adopted</h3>
-          <p>
-            littlePaws has found many shelters for the pets and helped people to
-            find their campanion
-          </p>
-        </div>
-      </div>
+      </article>
     </div>
 
-    <div class="col-md-4 sec1 fadeInUp">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="sec1-icon hello">
-            <i class="fa fa-hospital" routerLink="/petcare"></i>
-          </div>
-        </div>
+    <div class="lp-featured-cta">
+      <a routerLink="/all-pets" class="lp-btn-secondary">
+        Explore Full Adoption Directory →
+      </a>
+    </div>
+  </section>
 
-        <div class="col-md-8">
-          <h3>Pet Care</h3>
-          <p>Click on the button to find details about Petcare</p>
+  <!-- ── Mission Spotlight ────────────────────────────────────────────────── -->
+  <section class="lp-section">
+    <div class="lp-mission-card">
+      <div class="lp-mission-content">
+        <span class="lp-mission-tag">Why littlePaws Exists</span>
+        <h2>Bridging the gap between loving homes and homeless pets.</h2>
+        <p>
+          Adopting a pet shouldn't feel discouraging or impossible. Many families genuinely want to adopt, yet rigid procedures often turn applicants away — leaving more animals in shelters and on the streets.
+        </p>
+        <p>
+          Approximately <strong>1,478 dogs and cats</strong> lose their lives every day on Indian roads. littlePaws is on a mission to help give every companion a safe home before <strong>2035</strong> by connecting communities, encouraging local pet houses, and making adoption transparent.
+        </p>
+      </div>
+      <div class="lp-mission-aside">
+        <div class="lp-mission-stat">
+          <strong>2035</strong>
+          <span>Vision milestone for safer neighbourhood communities across India.</span>
         </div>
+        <a routerLink="/about-us" class="lp-btn-secondary">
+          Read Our Story
+        </a>
       </div>
     </div>
-  </div>
-  <div class="littlepaws-motive-info-container">
-    <h3>littlePaws Motive :</h3>
-    <hr />
-    <p>
-      We understand how difficult the pet adoption process may be. With our
-      initiative, we have made some progress in resolving this issue. Although
-      many people want to adopt a pet, the adoption procedure can be difficult
-      and sometimes result in applicants getting refused. This creates barriers
-      between humans and animals, contributing to the overpopulation in
-      shelters. littlePaws  tries to connect more people with pets in their
-      neighbourhood, with the goal of lowering the number of animals that are
-      homeless and providing them a shelter and humans a pet friend.
-    </p>
-  </div>
+  </section>
 
-  <p class="section-three-info littlepaws-motive-info-container">
-    Approximately <b>1478</b> dogs &amp; cats die every day on road in India.
-    littlePaws is on a mission to provide every dog and cat a home before
-    <b>2035</b>. It’s just one of the many ways <span>little</span>Paws! gives
-    back and helps you become a part of something larger. Join littlePaws
-    Community and help setting up Pet houses in your surrounding for strays.
-  </p>
-  <div class="pet-care-info">
-    <p>
-      Check out some vaccine info to keep an eye on your feline or hooman friend
-    </p>
-    <button
-      mat-raised-button
-      class="mat-raised-green-button"
-      routerLink="/petcare"
-    >
-      Pet Care
-    </button>
-  </div>
+  <!-- ── How It Works (4 Real Steps — Zero Lorem Ipsum) ───────────────────── -->
+  <section class="lp-section">
+    <div class="lp-section-head">
+      <span class="lp-eyebrow">Simple 4-Step Journey</span>
+      <h2>How littlePaws Works</h2>
+      <p>From discovering a companion nearby to welcoming them home, every step is designed to be simple and trustworthy.</p>
+    </div>
 
-  <div class="home-page-last-section">
-    <hr />
-    <h2>How littlePaws Works ?</h2>
-    <hr />
-    <div class="home-page-last-sub-section">
+    <div class="lp-steps-grid">
+      <article class="lp-step-card">
+        <div class="lp-step-top">
+          <span class="lp-step-num">01</span>
+          <span class="lp-step-icon"><fa-icon [icon]="faMagnifyingGlass"></fa-icon></span>
+        </div>
+        <h3>Browse Nearby Pets</h3>
+        <p>Explore dogs and cats listed by rescuers and guardians in your city with photos and essential details.</p>
+      </article>
+
+      <article class="lp-step-card">
+        <div class="lp-step-top">
+          <span class="lp-step-num">02</span>
+          <span class="lp-step-icon"><fa-icon [icon]="faList"></fa-icon></span>
+        </div>
+        <h3>Connect Directly</h3>
+        <p>Express interest and reach out directly to the pet's caretaker to ask questions and arrange a meet-up.</p>
+      </article>
+
+      <article class="lp-step-card">
+        <div class="lp-step-top">
+          <span class="lp-step-num">03</span>
+          <span class="lp-step-icon"><fa-icon [icon]="faHouse"></fa-icon></span>
+        </div>
+        <h3>Bring Your Companion Home</h3>
+        <p>Prepare your home using our vaccine and pet-care guide, then complete a smooth, caring handover.</p>
+      </article>
+
+      <article class="lp-step-card">
+        <div class="lp-step-top">
+          <span class="lp-step-num">04</span>
+          <span class="lp-step-icon"><fa-icon [icon]="faPeopleRoof"></fa-icon></span>
+        </div>
+        <h3>Welcome a Family Member</h3>
+        <p>Start a lifetime of companionship while helping reduce stray overpopulation in your community.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Pet Care CTA Banner ──────────────────────────────────────────────── -->
+  <section class="lp-section">
+    <div class="lp-cta-banner">
       <div>
-        <h3>
-          <span><fa-icon [icon]="faMagnifyingGlass"></fa-icon></span>Search for
-          the pet
-        </h3>
-        <hr />
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et. Ut wisi enim ad minim veniam,
-          quis nostrud.
-        </p>
+        <span class="lp-cta-eyebrow">Health &amp; Vaccination Guide</span>
+        <h2>Keep your feline or canine friend healthy from day one.</h2>
+        <p>Review recommended vaccination schedules and essential care tips before welcoming your pet home.</p>
       </div>
-
-      <div>
-        <h3>
-          <span><fa-icon [icon]="faList"></fa-icon></span>Connect with the pet
-          owner/savior directly
-        </h3>
-        <hr />
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et. Ut wisi enim ad minim veniam,
-          quis nostrud.
-        </p>
-      </div>
-      <div>
-        <h3>
-          <span><fa-icon [icon]="faHouse"></fa-icon></span>Take you campanion
-          home.
-        </h3>
-        <hr />
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et. Ut wisi enim ad minim veniam,
-          quis nostrud.
-        </p>
-      </div>
-      <div>
-        <h3>
-          <span><fa-icon [icon]="faPeopleRoof"></fa-icon></span>You got a new
-          family member.
-        </h3>
-        <hr />
-
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et. Ut wisi enim ad minim veniam,
-          quis nostrud.
-        </p>
+      <div class="lp-cta-actions">
+        <a routerLink="/petcare" class="lp-btn-primary">
+          Open Pet Care Guide
+        </a>
+        <a routerLink="/faq" class="lp-cta-ghost">
+          Common Questions
+        </a>
       </div>
     </div>
-  </div>
+  </section>
 </div>

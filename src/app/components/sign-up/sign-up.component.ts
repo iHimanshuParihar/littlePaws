@@ -58,4 +58,8 @@ export class SignUpComponent implements OnInit {
       this.auth.register(signUpForm.email, signUpForm.password);
     }
   }
+
+  demoLogin() {
+    this.auth.demoLogin();
+  }
 }

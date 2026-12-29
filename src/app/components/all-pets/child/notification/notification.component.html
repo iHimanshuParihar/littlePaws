@@ -1,33 +1,105 @@
-<div>
-  <h3 mat-dialog-title>Notifications</h3>
-  <mat-dialog-content class="notifications-main-container">
-    <p *ngIf="noNotification">No notifications<span></span></p>
-    <mat-accordion
-      *ngFor="let v of allNotifications"
-      multi="false"
-      class="accordion"
+<div class="lp-notif-wrap">
+  <div class="lp-notif-head">
+    <div>
+      <span class="lp-notif-eyebrow">Inbox</span>
+      <h2 mat-dialog-title>
+        Notifications
+        <span *ngIf="allNotifications.length > 0" class="lp-notif-count">
+          {{ allNotifications.length }}
+        </span>
+      </h2>
+    </div>
+    <button
+      type="button"
+      mat-dialog-close
+      class="lp-notif-close"
+      aria-label="Close notifications"
     >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Filter Pills -->
+  <div class="lp-notif-tabs">
+    <button
+      type="button"
+      class="lp-notif-tab"
+      [class.active]="activeTab === 'all'"
+      (click)="activeTab = 'all'"
+    >
+      All
+    </button>
+    <button
+      type="button"
+      class="lp-notif-tab"
+      [class.active]="activeTab === 'requests'"
+      (click)="activeTab = 'requests'"
+    >
+      Adoption Requests
+    </button>
+  </div>
+
+  <mat-dialog-content class="notifications-main-container">
+    <!-- Empty State -->
+    <div *ngIf="noNotification" class="lp-notif-empty">
+      <span class="lp-notif-empty-icon">
+        <mat-icon>notifications_paused</mat-icon>
+      </span>
+      <h3>All caught up!</h3>
+      <p>
+        When an adopter shows interest in a pet you listed, their name, phone number, and message will appear right here.
+      </p>
+      <div class="lp-notif-empty-actions">
+        <a routerLink="/put-for-adoption" mat-dialog-close class="lp-btn-primary">
+          List a Pet
+        </a>
+        <a routerLink="/all-pets" mat-dialog-close class="lp-btn-secondary">
+          Browse Pets
+        </a>
+      </div>
+    </div>
+
+    <!-- Request Cards -->
+    <mat-accordion *ngIf="!noNotification" multi="false" class="lp-notif-list">
       <mat-expansion-panel
-        class="notification-expansion-panel"
+        *ngFor="let v of allNotifications"
+        class="lp-notif-panel"
         (opened)="panelOpenState = true"
         (closed)="panelOpenState = false"
       >
-        <mat-expansion-panel-header class="notification-expansion-panel-header">
-          <mat-panel-title class="notification-expansion-panel-title">
-            Adoption request for :
-            <img src="{{ v.petPictureURL }}" />
+        <mat-expansion-panel-header class="lp-notif-panel-header">
+          <mat-panel-title class="lp-notif-title">
+            <img [src]="v.petPictureURL" alt="Pet thumbnail" />
+            <div class="lp-notif-meta">
+              <strong>{{ v.name || 'Interested Adopter' }}</strong>
+              <span>{{ v.date }}</span>
+            </div>
           </mat-panel-title>
+          <mat-panel-description class="lp-notif-pill-wrap">
+            <span class="lp-req-pill">Request</span>
+          </mat-panel-description>
         </mat-expansion-panel-header>
-        <mat-panel-description class="expansion-panel-desc">
-          <p><span>Date : </span>{{ v.date }}</p>
-          <p><span>Name :</span> {{ v.name }}</p>
-          <p><span>Phone number :</span> {{ v.phoneNumber }}</p>
-          <p><span>Message : </span>{{ v.query }}</p>
-        </mat-panel-description>
+
+        <div class="lp-notif-body">
+          <div class="lp-notif-row">
+            <mat-icon>call</mat-icon>
+            <a [href]="'tel:' + v.phoneNumber">{{ v.phoneNumber }}</a>
+          </div>
+          <div class="lp-notif-row" *ngIf="v.city || v.landmark">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ v.landmark }} {{ v.city }}</span>
+          </div>
+          <div class="lp-notif-message">
+            <span class="lp-msg-label">Message</span>
+            <p>{{ v.query }}</p>
+          </div>
+        </div>
       </mat-expansion-panel>
     </mat-accordion>
   </mat-dialog-content>
-  <mat-dialog-actions class="notification-action-buttons">
-    <button mat-dialog-close mat-raised-button color="warn">CLOSE</button>
+
+  <mat-dialog-actions class="lp-notif-actions">
+    <span class="lp-notif-hint">Direct adopter inquiries update live</span>
+    <button mat-dialog-close type="button" class="lp-btn-secondary">Close</button>
   </mat-dialog-actions>
 </div>

@@ -1,25 +1,52 @@
-<footer class="footer-main-container">
-  <span>littlePaws1.1@2022</span>
-  <ul>
-    <li>
-      <fa-icon [icon]="faBuilding"></fa-icon>MIT WPU, kothrud ( Pune )
-      Maharashtra
-    </li>
-    <li><fa-icon [icon]="faMobileRetro"></fa-icon>9876543210</li>
-    <li><fa-icon [icon]="faEnvelope"></fa-icon>help@littlepaws.com</li>
-  </ul>
-  <ul>
-    <li>
-      <a
-        style="text-decoration: none; color: inherit"
-        href="https://github.com/arvindchoudhary33/littlepaws_1.1"
-        target="_blank"
-      >
-        <fa-icon
-          style="font-size: 20px; margin-right: 5px"
-          [icon]="faGithub"
-        ></fa-icon>
-      </a>
-    </li>
-  </ul>
+<footer class="lp-footer">
+  <div class="lp-footer-inner">
+    <div class="lp-footer-brand">
+      <div class="lp-footer-logo">
+        <span class="lp-footer-mark">
+          <img src="assets/images/paws.svg" alt="" />
+        </span>
+        <span>little<strong>Paws</strong></span>
+      </div>
+      <p>
+        Connecting compassionate adopters with neighbourhood pets needing a safe, loving home across India.
+      </p>
+    </div>
+
+    <div class="lp-footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/about-us">About Us</a></li>
+        <li><a routerLink="/petcare">Pet Care &amp; Vaccines</a></li>
+        <li><a routerLink="/faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="lp-footer-col">
+      <h4>Contact</h4>
+      <ul class="lp-footer-contact">
+        <li>
+          <fa-icon [icon]="faBuilding"></fa-icon>
+          <span>MIT WPU, Kothrud, Pune, Maharashtra</span>
+        </li>
+        <li>
+          <fa-icon [icon]="faEnvelope"></fa-icon>
+          <span>help@littlepaws.com</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lp-footer-bottom">
+    <span>© 2026 littlePaws. Built with care for every paw.</span>
+    <a
+      href="https://github.com/iHimanshuParihar/littlePaws"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="lp-footer-github"
+    >
+      <fa-icon [icon]="faGithub"></fa-icon>
+      <span>Source on GitHub</span>
+    </a>
+  </div>
 </footer>

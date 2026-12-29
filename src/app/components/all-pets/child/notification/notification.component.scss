@@ -1,71 +1,283 @@
+.lp-notif-wrap {
+  padding: 2px;
+}
+
+.lp-notif-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 2px 0 0;
+    font-family: var(--lp-font-serif);
+    font-size: 25px;
+    color: var(--lp-ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.lp-notif-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--lp-primary);
+}
+
+.lp-notif-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--lp-primary-soft);
+  color: var(--lp-primary);
+  font-family: var(--lp-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lp-notif-close {
+  appearance: none;
+  border: 1px solid var(--lp-border);
+  background: var(--lp-bg-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lp-ink-soft);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--lp-ink);
+    color: #ffffff;
+  }
+
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.lp-notif-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--lp-bg-soft);
+  border: 1px solid var(--lp-border);
+  margin-bottom: 16px;
+}
+
+.lp-notif-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--lp-ink-soft);
+  font-family: var(--lp-font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &.active {
+    background: var(--lp-ink);
+    color: #ffffff;
+  }
+}
+
 .notifications-main-container {
-  display: grid;
-  row-gap: 10px;
-  padding: 5px;
-  min-width: 40vw;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.lp-notif-empty {
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: 20px;
+  background: var(--lp-bg-soft);
+  border: 1px dashed var(--lp-border-strong);
+
+  h3 {
+    font-size: 20px;
+    margin: 12px 0 6px;
+  }
+
+  p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--lp-muted);
+    max-width: 340px;
+    margin: 0 auto 18px;
+  }
+}
+
+.lp-notif-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--lp-surface);
+  border: 1px solid var(--lp-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+    color: var(--lp-sage);
+  }
+}
+
+.lp-notif-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.lp-notif-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-.accordion {
-  width: 90%;
-}
-.notification-expansion-panel {
-  span {
-    font-weight: bold;
-  }
-  img {
-    width: 50px;
-    height: 50px;
-    border-radius: 4px;
-    border: 1px solid lightgray;
-    margin: 5px;
-  }
-}
-
-.notification-expansion-panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  height: 60px;
-}
-
-.notification-expansion-panel-title {
-  display: flex;
-  justify-content: space-evenly;
   gap: 10px;
 }
 
-.expansion-panel-desc {
+.lp-notif-panel {
+  border-radius: 16px !important;
+  border: 1px solid var(--lp-border) !important;
+  box-shadow: var(--lp-shadow-sm) !important;
+  overflow: hidden;
+
+  ::ng-deep .mat-expansion-panel-header {
+    height: auto !important;
+    min-height: 66px;
+    padding: 8px 16px !important;
+  }
+}
+
+.lp-notif-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--lp-border);
+    flex-shrink: 0;
+  }
+}
+
+.lp-notif-meta {
   display: flex;
   flex-direction: column;
-  justify-content: left;
-  align-items: left;
-  text-align: left;
+  min-width: 0;
+
+  strong {
+    font-size: 13.5px;
+    color: var(--lp-ink);
+  }
+
+  span {
+    font-size: 11.5px;
+    color: var(--lp-muted);
+  }
+}
+
+.lp-notif-pill-wrap {
+  flex-grow: 0 !important;
+  margin-right: 6px;
+}
+
+.lp-req-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--lp-primary-soft);
+  color: var(--lp-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lp-notif-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-notif-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--lp-ink-soft);
+
+  mat-icon {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+    color: var(--lp-sage);
+  }
+
+  a {
+    color: var(--lp-sage);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.lp-notif-message {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--lp-bg-soft);
+
+  .lp-msg-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--lp-muted);
+  }
+
   p {
-    width: 100%;
-    text-align: left;
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--lp-ink);
   }
 }
 
-.notification-action-buttons {
-  button {
-    padding: 10px;
-    font-size: 12px;
-  }
+.lp-notif-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 2px !important;
+  margin: 0 !important;
 }
 
-@media only screen and (max-width: 1000px) {
-  .notifications-main-container {
-    width: 60vw;
-  }
-}
-@media only screen and (max-width: 550px) {
-  .accordion {
-    width: 100%;
-  }
-  .notifications-main-container {
-    width: 80vw;
-  }
+.lp-notif-hint {
+  font-size: 12px;
+  color: var(--lp-muted);
 }

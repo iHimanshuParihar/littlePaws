@@ -1,16 +1,95 @@
-@use "../../../colors" as v;
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
+
+.lp-input-icon {
+  color: var(--lp-muted);
+  margin-right: 8px;
+  font-size: 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.login-meta-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
 .login-forgot-password {
-  font-family: "Ubuntu";
-  text-align: right;
-  font-size: 13px;
-  color: map-get(v.$blue-grey-palette, 700);
-  font-weight: 100;
-  padding: 10px;
+  font-family: var(--lp-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lp-sage);
   text-decoration: underline;
   cursor: pointer;
+
+  &:hover {
+    color: var(--lp-primary);
+  }
+}
+
+.lp-login-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: var(--lp-sage) !important;
+  box-shadow: 0 10px 22px -10px rgba(44, 94, 79, 0.65) !important;
+}
+
+.lp-demo-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--lp-border);
+  }
+}
+
+.lp-demo-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--lp-primary);
+  background: var(--lp-primary-soft);
+  color: var(--lp-primary);
+  font-family: var(--lp-font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: var(--lp-primary);
+    border-style: solid;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
 }

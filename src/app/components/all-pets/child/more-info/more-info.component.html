@@ -1,47 +1,92 @@
-<h3 mat-dialog-title>Pets info</h3>
-<mat-dialog-content>
-  <div class="more-info-main-container">
-    <img src="{{ petsData.petPictureURL }}" />
+<div class="lp-modal-wrap">
+  <div class="lp-modal-head">
     <div>
-      <p>
-        Owner name : <span>{{ petsData.ownerName }}</span>
-      </p>
-      <hr />
-      <p>
-        Phone number : <span>{{ petsData.phoneNumber }}</span>
-      </p>
-      <hr />
-      <p>
-        Search tags : <span>{{ petsData.searchTags }}</span>
-      </p>
-      <hr />
-      <p>
-        Age :
-        <span>
-          Year : {{ petsData.ageInYear }}&nbsp; Month:
-          {{ petsData.ageInMonth }}</span
-        >
-      </p>
-      <hr />
-      <p>
-        Date put on littlePaws : <span>{{ petsData.date }}</span>
-      </p>
+      <span class="lp-modal-eyebrow">{{ (petsData.catOrDog || 'Pet') | titlecase }} Profile</span>
+      <h2 mat-dialog-title>{{ petsData.name ? petsData.name : 'Adoption Details' }}</h2>
     </div>
-  </div>
-</mat-dialog-content>
-
-<mat-dialog-actions>
-  <div class="more-info-button-container">
     <button
-      mat-raised-button
+      type="button"
       mat-dialog-close
-      class="mat-raised-green-button"
-      color="primary"
+      class="lp-modal-close"
+      aria-label="Close dialog"
     >
-      <a routerLink="/interested-info" (click)="setInterestedPetsInfo()"
-        >Interested</a
-      >
+      <mat-icon>close</mat-icon>
     </button>
-    <button mat-dialog-close mat-raised-button color="warn">Close</button>
   </div>
-</mat-dialog-actions>
+
+  <mat-dialog-content class="lp-modal-content">
+    <div class="more-info-main-container">
+      <div class="lp-modal-photo">
+        <img [src]="petsData.petPictureURL" alt="Adoptable pet" />
+      </div>
+
+      <div class="lp-modal-details">
+        <div class="lp-detail-row" *ngIf="petsData.breed">
+          <span class="lp-detail-label">Breed / Type</span>
+          <strong class="lp-detail-value">{{ petsData.breed }}</strong>
+        </div>
+
+        <div class="lp-detail-row" *ngIf="petsData.gender">
+          <span class="lp-detail-label">Gender</span>
+          <strong class="lp-detail-value">{{ petsData.gender }}</strong>
+        </div>
+
+        <div class="lp-detail-row" *ngIf="petsData.location">
+          <span class="lp-detail-label">Location</span>
+          <strong class="lp-detail-value">{{ petsData.location }}</strong>
+        </div>
+
+        <div class="lp-detail-row">
+          <span class="lp-detail-label">Guardian</span>
+          <strong class="lp-detail-value">{{ petsData.ownerName }}</strong>
+        </div>
+
+        <div class="lp-detail-row">
+          <span class="lp-detail-label">Phone</span>
+          <a
+            class="lp-detail-value lp-detail-link"
+            [href]="'tel:' + petsData.phoneNumber"
+          >
+            {{ petsData.phoneNumber }}
+          </a>
+        </div>
+
+        <div class="lp-detail-row">
+          <span class="lp-detail-label">Age</span>
+          <strong class="lp-detail-value">
+            {{ petsData.ageInYear }} yr · {{ petsData.ageInMonth }} mo
+          </strong>
+        </div>
+
+        <div class="lp-detail-row">
+          <span class="lp-detail-label">Listed on</span>
+          <strong class="lp-detail-value">{{ petsData.date }}</strong>
+        </div>
+
+        <div *ngIf="petsData.searchTags && petsData.searchTags.length > 0" class="lp-modal-tags-wrap">
+          <span class="lp-detail-label">Tags</span>
+          <div class="lp-modal-tags">
+            <span *ngFor="let tag of petsData.searchTags" class="lp-modal-tag">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="lp-modal-actions">
+    <button mat-dialog-close type="button" class="lp-btn-secondary">
+      Close
+    </button>
+    <a
+      routerLink="/interested-info"
+      mat-dialog-close
+      class="lp-btn-primary"
+      (click)="setInterestedPetsInfo()"
+    >
+      <mat-icon>favorite</mat-icon>
+      <span>I'm Interested</span>
+    </a>
+  </mat-dialog-actions>
+</div>

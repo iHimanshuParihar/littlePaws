@@ -1,55 +1,72 @@
-<div>
-  <form
-    class="login-form"
-    [formGroup]="loginFormGroup"
-    (ngSubmit)="login(loginFormGroup.value)"
-  >
-    <mat-form-field appearance="outline">
-      <mat-label>email</mat-label>
-      <input
-        matInput
-        placeholder="xyz@gmail.com"
-        [formControl]="emailFormControl"
-        formControlName="email"
-        required
-      />
-      <mat-error
-        *ngIf="
-          emailFormControl.hasError('email') &&
-          !emailFormControl.hasError('required')
-        "
-      >
-        Please enter a valid email address
-      </mat-error>
-      <mat-error *ngIf="emailFormControl.hasError('required')">
-        Email is <i>required</i>
-      </mat-error>
-    </mat-form-field>
+<form
+  class="login-form"
+  [formGroup]="loginFormGroup"
+  (ngSubmit)="login(loginFormGroup.value)"
+>
+  <mat-form-field appearance="outline">
+    <mat-label>Email address</mat-label>
+    <mat-icon matPrefix class="lp-input-icon">mail_outline</mat-icon>
+    <input
+      matInput
+      placeholder="you@example.com"
+      [formControl]="emailFormControl"
+      formControlName="email"
+      required
+    />
+    <mat-error
+      *ngIf="
+        emailFormControl.hasError('email') &&
+        !emailFormControl.hasError('required')
+      "
+    >
+      Please enter a valid email address
+    </mat-error>
+    <mat-error *ngIf="emailFormControl.hasError('required')">
+      Email is required
+    </mat-error>
+  </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>password</mat-label>
-      <input
-        matInput
-        required
-        [formControl]="passwordFormControl"
-        formControlName="password"
-        type="password"
-      />
-      <mat-error *ngIf="passwordFormControl.hasError('required')"
-        >Password is required</mat-error
-      >
-    </mat-form-field>
-    <button
-      mat-raised-button
-      class="mat-raised-green-button"
-      style="margin-top: 10px"
-      [disabled]="!loginFormGroup.valid"
-    >
-      <mat-spinner *ngIf="isSpinnerLoading"></mat-spinner>
-      LOGIN
-    </button>
-    <span class="login-forgot-password"
-      ><a routerLink="/forgot-password">forgot password</a></span
-    >
-  </form>
-</div>
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <mat-icon matPrefix class="lp-input-icon">lock_outline</mat-icon>
+    <input
+      matInput
+      required
+      [formControl]="passwordFormControl"
+      formControlName="password"
+      type="password"
+      placeholder="Enter your password"
+    />
+    <mat-error *ngIf="passwordFormControl.hasError('required')">
+      Password is required
+    </mat-error>
+  </mat-form-field>
+
+  <div class="login-meta-row">
+    <a routerLink="/forgot-password" class="login-forgot-password">
+      Forgot password?
+    </a>
+  </div>
+
+  <button
+    mat-raised-button
+    class="lp-login-submit mat-raised-green-button"
+    [disabled]="!loginFormGroup.valid"
+  >
+    <mat-spinner *ngIf="isSpinnerLoading"></mat-spinner>
+    <span>Log In</span>
+  </button>
+
+  <div class="lp-demo-divider">
+    <span>or preview instantly</span>
+  </div>
+
+  <button
+    type="button"
+    class="lp-demo-btn"
+    (click)="demoLogin()"
+  >
+    <mat-icon>bolt</mat-icon>
+    <span>Demo Login (Static · No Signup)</span>
+  </button>
+</form>

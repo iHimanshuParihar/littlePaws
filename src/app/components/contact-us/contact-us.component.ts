@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { EmailAuthCredential } from '@angular/fire/auth';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DatabaseService } from 'src/app/shared/database.service';
+
+interface ContactTopic {
+  label: string;
+  placeholder: string;
+}
 
 @Component({
   selector: 'app-contact-us',
@@ -9,19 +13,53 @@ import { DatabaseService } from 'src/app/shared/database.service';
   styleUrls: ['./contact-us.component.scss'],
 })
 export class ContactUsComponent implements OnInit {
-  constructor(private database: DatabaseService) { }
   isLoading: boolean = false;
-  ngOnInit(): void { }
+  submittedSuccess: boolean = false;
 
-  // this.database.all.subscribe((value) => { this.isUserLoggedIn = Boolean(value) })
+  topics: ContactTopic[] = [
+    {
+      label: 'Adoption Help',
+      placeholder: 'Tell us which pet or area you are interested in, and any questions you have about adopting...',
+    },
+    {
+      label: 'Fostering',
+      placeholder: 'Share your city, availability, and whether you have experience caring for dogs or cats...',
+    },
+    {
+      label: 'Listing a Pet',
+      placeholder: 'Let us know if you need help creating, editing, or updating an adoption listing...',
+    },
+    {
+      label: 'Feedback',
+      placeholder: 'Share ideas, suggestions, or anything we can improve on littlePaws...',
+    },
+  ];
+
+  selectedTopic: string = 'Adoption Help';
+
+  get activePlaceholder(): string {
+    const found = this.topics.find((t) => t.label === this.selectedTopic);
+    return found ? found.placeholder : 'Write your message here...';
+  }
+
   email = new FormControl('', [Validators.required, Validators.email]);
   name = new FormControl('', [Validators.required]);
   query = new FormControl('', [Validators.required]);
+
   contactUsFormGroup = new FormGroup({
     name: this.name,
     email: this.email,
     query: this.query,
   });
+
+  constructor(private database: DatabaseService) {}
+
+  ngOnInit(): void {}
+
+  selectTopic(label: string) {
+    this.selectedTopic = label;
+    this.submittedSuccess = false;
+  }
 
   clearForm() {
     this.contactUsFormGroup.reset();
@@ -29,17 +67,26 @@ export class ContactUsComponent implements OnInit {
     this.name.setErrors(null);
     this.query.setErrors(null);
   }
+
   addContactUsInfo(data: any) {
     this.isLoading = true;
-    this.database.addContactUsInfo(data).then((value) => {
-      this.isLoading = Boolean(value);
-      this.clearForm();
-    });
+    this.submittedSuccess = false;
+    this.database
+      .addContactUsInfo(data)
+      .then((value) => {
+        this.isLoading = Boolean(value);
+        this.submittedSuccess = true;
+        this.clearForm();
+      })
+      .catch(() => {
+        this.isLoading = false;
+      });
   }
+
   getErrorMessage() {
     if (this.email.hasError('required')) {
-      return 'email cannot be empty';
+      return 'Email is required';
     }
-    return this.email.hasError('email') ? 'Not a valid email' : '';
+    return this.email.hasError('email') ? 'Please enter a valid email address' : '';
   }
 }

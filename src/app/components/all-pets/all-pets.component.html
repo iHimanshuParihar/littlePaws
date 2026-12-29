@@ -1,63 +1,177 @@
-<div class="all-pets-main-container">
-  <mat-radio-group
-    [(ngModel)]="catOrDogRadioFilter"
-    color="primary"
-    class="catOrDogRadioFilter"
-    (change)="getAllData([], catOrDogRadioFilter)"
-  >
-    <mat-radio-button (click)="radioButtonClick()" value="dog">
-      Dog
-    </mat-radio-button>
+<div class="lp-adopt-page lp-reveal">
+  <!-- Editorial Header -->
+  <header class="lp-adopt-hero">
+    <span class="lp-eyebrow">Community Adoption</span>
+    <h1>Find Your Loving Companion</h1>
+    <p>
+      Browse dogs, cats, and small pets waiting for a safe, forever home. Filter by species or keyword tags like locality, coat color, or vaccination status.
+    </p>
+  </header>
 
-    <mat-radio-button value="cat" (click)="radioButtonClick()">
-      Cat
-    </mat-radio-button>
-  </mat-radio-group>
-  <mat-form-field class="search-tag-input">
-    <mat-label>Filter by tags...</mat-label>
-    <mat-chip-list #chipList>
-      <mat-chip *ngFor="let pets of tagQuery" (removed)="remove(pets)">
-        {{ pets }}
-        <button matChipRemove>
-          <mat-icon>cancel</mat-icon>
+  <!-- Floating Filter & Tag Search Card -->
+  <section class="lp-filter-card" aria-label="Filter adoptable pets">
+    <div class="lp-filter-top">
+      <div class="lp-species-toggle" role="radiogroup" aria-label="Pet species">
+        <button
+          *ngFor="let tab of speciesTabs"
+          type="button"
+          class="lp-species-btn"
+          [class.active]="catOrDogRadioFilter === tab.value"
+          (click)="setSpecies(tab.value)"
+        >
+          <mat-icon>{{ tab.icon }}</mat-icon>
+          <span>{{ tab.label }}</span>
         </button>
-      </mat-chip>
-      <input
-        placeholder="tags to search..."
-        [matChipInputFor]="chipList"
-        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-        [matChipInputAddOnBlur]="addOnBlur"
-        (matChipInputTokenEnd)="add($event)"
-      />
-    </mat-chip-list>
-  </mat-form-field>
-  <div>
-    <br />
-    <br />
+      </div>
 
-    <div class="all-pets-cards-container">
-      <div *ngFor="let pets of allPets; let i = index">
-        <div class="all-pets-single-card">
-          <div class="imageContainer">
-            <img [src]="pets.petPictureURL" class="all-pets-card-image" />
-          </div>
-          <div class="all-pets-card-info">
-            <span class="question">On littlePaws from :</span
-            ><span class="answer"> {{ pets.date }}</span>
-            <span class="question">Age :</span
-            ><span class="answer">
-              Year : {{ pets.ageInYear }} Month : {{ pets.ageInMonth }}
-            </span>
-            <button
-              mat-raised-button
-              class="all-pets-card-button"
-              (click)="openDialog(pets)"
-            >
-              More info
+      <mat-form-field appearance="outline" class="lp-tag-field">
+        <mat-label>Filter by tags (press Enter)</mat-label>
+        <mat-icon matPrefix class="lp-search-icon">search</mat-icon>
+        <mat-chip-list #chipList>
+          <mat-chip
+            *ngFor="let pets of tagQuery"
+            (removed)="remove(pets)"
+            class="lp-filter-chip"
+          >
+            {{ pets }}
+            <button matChipRemove aria-label="Remove tag">
+              <mat-icon>cancel</mat-icon>
             </button>
+          </mat-chip>
+          <input
+            placeholder="e.g. vaccinated, kothrud, rabbit, friendly..."
+            [matChipInputFor]="chipList"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+            [matChipInputAddOnBlur]="addOnBlur"
+            (matChipInputTokenEnd)="add($event)"
+          />
+        </mat-chip-list>
+      </mat-form-field>
+    </div>
+
+    <div class="lp-quick-row">
+      <span class="lp-quick-label">Quick tags:</span>
+      <div class="lp-quick-chips">
+        <button
+          *ngFor="let q of quickTags"
+          type="button"
+          class="lp-quick-chip"
+          [class.active]="isTagActive(q)"
+          (click)="toggleQuickTag(q)"
+        >
+          {{ q }}
+        </button>
+      </div>
+      <button
+        *ngIf="tagQuery.length > 0"
+        type="button"
+        class="lp-clear-btn"
+        (click)="resetFilters()"
+      >
+        Clear all
+      </button>
+    </div>
+  </section>
+
+  <!-- Result Summary Bar -->
+  <div class="lp-results-bar">
+    <span class="lp-results-count">
+      <strong>{{ displayedPets.length }}</strong>
+      {{ displayedPets.length === 1 ? 'companion' : 'companions' }} available
+      <span *ngIf="tagQuery.length > 0" class="lp-results-sub">
+        matching {{ tagQuery.join(', ') }}
+      </span>
+    </span>
+    <a routerLink="/put-for-adoption" class="lp-list-link">
+      Rehoming a pet? List it free →
+    </a>
+  </div>
+
+  <!-- Pet Cards Grid -->
+  <div *ngIf="displayedPets.length > 0" class="all-pets-cards-container">
+    <article *ngFor="let pets of displayedPets" class="all-pets-single-card">
+      <div class="imageContainer">
+        <img
+          [src]="pets.petPictureURL"
+          [alt]="(pets.name || pets.catOrDog || 'Pet') + ' available for adoption'"
+          class="all-pets-card-image"
+        />
+        <span class="lp-species-badge">
+          {{ (pets.catOrDog || 'pet') | titlecase }}
+        </span>
+        <span *ngIf="pets.isSample" class="lp-sample-badge">Featured</span>
+      </div>
+
+      <div class="all-pets-card-info">
+        <div class="lp-card-title-row">
+          <div class="lp-card-age">
+            {{ pets.name ? pets.name : formatAge(pets.ageInYear, pets.ageInMonth) }}
           </div>
+          <span *ngIf="pets.gender" class="lp-gender-pill">{{ pets.gender }}</span>
+        </div>
+
+        <div class="lp-card-sub">
+          <span *ngIf="pets.breed">{{ pets.breed }} · </span>
+          <span>{{ formatAge(pets.ageInYear, pets.ageInMonth) }}</span>
+        </div>
+
+        <div class="lp-card-meta">
+          <mat-icon>{{ pets.location ? 'location_on' : 'calendar_today' }}</mat-icon>
+          <span>{{ pets.location ? pets.location : 'Listed ' + pets.date }}</span>
+        </div>
+
+        <div *ngIf="pets.searchTags && pets.searchTags.length > 0" class="lp-card-tags">
+          <span
+            *ngFor="let tag of pets.searchTags.slice(0, 3)"
+            class="lp-mini-tag"
+          >
+            {{ tag }}
+          </span>
+          <span *ngIf="pets.searchTags.length > 3" class="lp-mini-tag lp-mini-more">
+            +{{ pets.searchTags.length - 3 }}
+          </span>
         </div>
       </div>
+
+      <div class="lp-card-footer">
+        <button
+          mat-raised-button
+          type="button"
+          class="all-pets-card-button"
+          (click)="openDialog(pets)"
+        >
+          <span>View Details</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="displayedPets.length === 0" class="lp-empty-state">
+    <div class="lp-empty-icon">
+      <mat-icon>pets</mat-icon>
+    </div>
+    <h2>No matching companions right now</h2>
+    <p>
+      Try clearing your tag filters or switching to All pets to discover more dogs, cats, and small animals waiting for a home.
+    </p>
+    <div class="lp-empty-actions">
+      <button
+        *ngIf="tagQuery.length > 0"
+        type="button"
+        class="lp-btn-primary"
+        (click)="resetFilters()"
+      >
+        Clear Tag Filters
+      </button>
+      <button
+        type="button"
+        class="lp-btn-secondary"
+        (click)="setSpecies('all')"
+      >
+        View All Pets
+      </button>
     </div>
   </div>
 </div>

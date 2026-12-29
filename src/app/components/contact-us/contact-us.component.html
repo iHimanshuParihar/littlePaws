@@ -1,53 +1,186 @@
-    <div class="contact-us-main-container">
-      <div class="form-container">
-        <form
-          [formGroup]="contactUsFormGroup"
-          (ngSubmit)="addContactUsInfo(contactUsFormGroup.value)"
-        >
-          <p>Any query ?.</p>
-          <mat-divider
-            style="margin-top: 10px; margin-bottom: 10px"
-          ></mat-divider>
-          <mat-form-field appearance="outline">
-            <mat-label>Full Name</mat-label>
-            <input
-              matInput
-              placeholder="Full Name"
-              formControlName="name"
-              required
-            /> </mat-form-field
-          ><br />
-          <mat-form-field appearance="outline">
-            <mat-label>Enter your email</mat-label>
-            <input
-              matInput
-              placeholder="pat@example.com"
-              [formControl]="email"
-              formControlName="email"
-              required
-            />
-            <mat-error *ngIf="email.invalid">{{
-              getErrorMessage()
-            }}</mat-error> </mat-form-field
-          ><br />
-          <mat-form-field appearance="outline">
-            <mat-label>query</mat-label>
-            <textarea
-              style="height: 150px"
-              matInput
-              required
-              formControlName="query"
-            ></textarea>
-          </mat-form-field>
-          <button
-            mat-raised-button
-            class="mat-raised-green-button"
-            style="width: 100%"
-            [disabled]="!contactUsFormGroup.valid"
-          >
-            <mat-spinner *ngIf="isLoading"></mat-spinner>
-            SUBMIT
-          </button>
-        </form>
+<div class="lp-contact-page lp-reveal">
+  <!-- Editorial Header -->
+  <header class="lp-contact-hero">
+    <span class="lp-eyebrow">Get in Touch</span>
+    <h1>Contact littlePaws</h1>
+    <p>
+      Questions about adopting, fostering, listing a rescued pet, or preparing your home? Send us a note and our community team will be glad to help.
+    </p>
+  </header>
+
+  <!-- Split Sanctuary Contact Shell -->
+  <div class="lp-contact-shell">
+    <!-- Left Forest Sage Info Panel -->
+    <aside class="lp-contact-aside">
+      <div>
+        <h2>Let's help every paw find a safe home.</h2>
+        <p class="lp-aside-lead">
+          Reach out directly through the form or use the details below. We love hearing from adopters, rescuers, and foster volunteers.
+        </p>
+
+        <ul class="lp-contact-details">
+          <li>
+            <span class="lp-detail-icon">
+              <mat-icon>location_on</mat-icon>
+            </span>
+            <div>
+              <strong>Location</strong>
+              <span>MIT WPU, Kothrud, Pune, Maharashtra</span>
+            </div>
+          </li>
+          <li>
+            <span class="lp-detail-icon">
+              <mat-icon>mail_outline</mat-icon>
+            </span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:help@littlepaws.com">help@littlepaws.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="lp-detail-icon">
+              <mat-icon>schedule</mat-icon>
+            </span>
+            <div>
+              <strong>Typical Reply</strong>
+              <span>Within 24 hours, Mon – Sun</span>
+            </div>
+          </li>
+        </ul>
       </div>
-    </div>
+
+      <div class="lp-aside-note">
+        <span class="lp-aside-dot"></span>
+        <span>
+          <strong>Emergency rescue?</strong> Please contact a local animal hospital or Blue Cross / municipal helpline immediately for urgent medical care.
+        </span>
+      </div>
+    </aside>
+
+    <!-- Right Message Form Surface -->
+    <section class="lp-contact-card">
+      <div class="lp-form-head">
+        <h2>Send us a message</h2>
+        <p>Pick a topic below (optional) so we can point you to the right guidance faster.</p>
+      </div>
+
+      <div class="lp-topic-row" role="group" aria-label="Message topic">
+        <button
+          *ngFor="let t of topics"
+          type="button"
+          class="lp-topic-chip"
+          [class.active]="selectedTopic === t.label"
+          (click)="selectTopic(t.label)"
+        >
+          {{ t.label }}
+        </button>
+      </div>
+
+      <div *ngIf="submittedSuccess" class="lp-success-banner" role="status">
+        <mat-icon>check_circle</mat-icon>
+        <div>
+          <strong>Message received!</strong>
+          <span>Thank you for reaching out. We've saved your inquiry and will reply shortly.</span>
+        </div>
+      </div>
+
+      <form
+        class="lp-contact-form"
+        [formGroup]="contactUsFormGroup"
+        (ngSubmit)="addContactUsInfo(contactUsFormGroup.value)"
+      >
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <mat-icon matPrefix class="lp-input-icon">person_outline</mat-icon>
+          <input
+            matInput
+            placeholder="Your full name"
+            formControlName="name"
+            required
+          />
+          <mat-error *ngIf="name.hasError('required')">
+            Full name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email address</mat-label>
+          <mat-icon matPrefix class="lp-input-icon">mail_outline</mat-icon>
+          <input
+            matInput
+            placeholder="you@example.com"
+            [formControl]="email"
+            formControlName="email"
+            required
+          />
+          <mat-error *ngIf="email.invalid">{{ getErrorMessage() }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="lp-textarea-field">
+          <mat-label>How can we help?</mat-label>
+          <textarea
+            matInput
+            rows="5"
+            required
+            formControlName="query"
+            [placeholder]="activePlaceholder"
+          ></textarea>
+          <mat-error *ngIf="query.hasError('required')">
+            Please share a short message before submitting
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          type="submit"
+          class="lp-contact-submit mat-raised-green-button"
+          [disabled]="!contactUsFormGroup.valid || isLoading"
+        >
+          <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+          <mat-icon *ngIf="!isLoading" class="lp-btn-icon">send</mat-icon>
+          <span>{{ isLoading ? 'Sending...' : 'Send Message' }}</span>
+        </button>
+
+        <p class="lp-form-footnote">
+          We respect your privacy and only use your contact details to respond to your inquiry.
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <!-- Helpful Quick Links Strip -->
+  <section class="lp-help-strip">
+    <a routerLink="/faq" class="lp-help-card">
+      <span class="lp-help-icon">
+        <mat-icon>help_outline</mat-icon>
+      </span>
+      <div>
+        <h3>Read the FAQ</h3>
+        <p>Instant answers on adoption steps, fostering, and handover checklists.</p>
+      </div>
+      <span class="lp-help-arrow">→</span>
+    </a>
+
+    <a routerLink="/petcare" class="lp-help-card">
+      <span class="lp-help-icon">
+        <mat-icon>vaccines</mat-icon>
+      </span>
+      <div>
+        <h3>Pet Care &amp; Vaccines</h3>
+        <p>Core &amp; optional vaccine tables, deworming schedules, and nutrition tips.</p>
+      </div>
+      <span class="lp-help-arrow">→</span>
+    </a>
+
+    <a routerLink="/all-pets" class="lp-help-card">
+      <span class="lp-help-icon">
+        <mat-icon>pets</mat-icon>
+      </span>
+      <div>
+        <h3>Browse Adoptable Pets</h3>
+        <p>Meet rescued dogs and cats currently looking for a loving home nearby.</p>
+      </div>
+      <span class="lp-help-arrow">→</span>
+    </a>
+  </section>
+</div>

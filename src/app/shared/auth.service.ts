@@ -48,8 +48,24 @@ export class AuthService implements OnInit {
   }
 
   getEmail() {
-    console.log(getAuth().currentUser?.email);
-    return getAuth().currentUser?.email;
+    if (localStorage.getItem('isDemoMode') === 'true') {
+      return localStorage.getItem('email') || 'demo@littlepaws.com';
+    }
+    return localStorage.getItem('email') || getAuth().currentUser?.email;
+  }
+
+  demoLogin() {
+    localStorage.setItem('isDemoMode', 'true');
+    localStorage.setItem('isUserLoggedIn', 'true');
+    localStorage.setItem('token', 'true');
+    localStorage.setItem('isEmailVerified', 'true');
+    localStorage.setItem('uid', 'demo-user');
+    localStorage.setItem('email', 'demo@littlepaws.com');
+    this.currentUserID.next('demo-user');
+    this.isLoading.next(false);
+    this.isLogged.next(true);
+    this.openSnackBar('Signed in to static Demo Mode — no backend calls');
+    this.router.navigate(['/all-pets']);
   }
   // Login method
   login(email: string, password: string) {
@@ -72,6 +88,8 @@ export class AuthService implements OnInit {
             email: res.user?.email,
           });
           localStorage.setItem('uid', String(res.user?.uid));
+          localStorage.setItem('email', String(res.user?.email || ''));
+          localStorage.removeItem('isDemoMode');
         } else {
           this.router.navigate(['/verify-email']);
         }
@@ -108,11 +126,23 @@ export class AuthService implements OnInit {
   }
   // Sign out
   logout() {
+    const wasDemo = localStorage.getItem('isDemoMode') === 'true';
+    localStorage.removeItem('uid');
+    localStorage.removeItem('token');
+    localStorage.removeItem('email');
+    localStorage.removeItem('isDemoMode');
+    localStorage.removeItem('isUserLoggedIn');
+    localStorage.removeItem('isEmailVerified');
+    if (wasDemo) {
+      this.currentUserID.next('');
+      this.isLogged.next(false);
+      this.openSnackBar('Exited Demo Mode');
+      this.router.navigate(['/sign-up']);
+      return;
+    }
     this.fireauth.signOut().then(
       () => {
         this.currentUserID.next('');
-        localStorage.removeItem('uid');
-        localStorage.removeItem('token');
         this.isLogged.next(false);
         this.router.navigate(['/sign-up']);
       },

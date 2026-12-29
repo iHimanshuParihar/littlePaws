@@ -1,92 +1,200 @@
-<div class="interested-info-main-container">
-  <div *ngIf="!checkSameUserAdoption" class="interested-info-sub-container">
-    <p style="text-align: center">Interested pet</p>
-    <mat-divider
-      style="margin-bottom: 10px; padding-left: 0px; padding-right: 0px"
-    ></mat-divider>
-    <div class="interested-pets-info">
-      <img [src]="interestedPetInfo.petPictureURL" />
-      <div class="interested-pets-data">
-        <p>
-          Owner name : <span>{{ interestedPetInfo.ownerName }}</span>
-        </p>
-        <mat-divider></mat-divider>
-        <p>
-          Age :
-          <span
-            >{{ interestedPetInfo.ageInYear }} Year
-            {{ interestedPetInfo.ageInMonth }} Month</span
-          >
-        </p>
-        <mat-divider></mat-divider>
-        <p>
-          Adopted : <span>{{ interestedPetInfo.adopted }}</span>
-        </p>
-        <mat-divider></mat-divider>
-        <p>
-          Search tags : <span>{{ interestedPetInfo.searchTags }}</span>
-        </p>
+<div class="lp-interest-page lp-reveal">
+  <!-- Editorial Header -->
+  <header class="lp-interest-hero">
+    <a routerLink="/all-pets" class="lp-back-link">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Back to Adoptable Pets</span>
+    </a>
+    <span class="lp-eyebrow">Adoption Request</span>
+    <h1>Meet Your Future Companion</h1>
+    <p>
+      Share your details below so the pet's guardian can reach out directly, answer questions, and arrange a comfortable meet-up.
+    </p>
+  </header>
+
+  <div class="interested-info-main-container">
+    <!-- Left Column: Selected Pet Card -->
+    <aside class="interested-info-sub-container">
+      <div *ngIf="!checkSameUserAdoption && interestedPetInfo?.petPictureURL" class="lp-pet-summary">
+        <div class="lp-pet-photo-wrap">
+          <img
+            [src]="interestedPetInfo.petPictureURL"
+            [alt]="interestedPetInfo.name || 'Selected pet'"
+          />
+          <span class="lp-pet-species-pill">
+            {{ (interestedPetInfo.catOrDog || 'Pet') | titlecase }}
+          </span>
+        </div>
+
+        <div class="lp-pet-headline">
+          <h2>{{ interestedPetInfo.name || 'Selected Companion' }}</h2>
+          <p *ngIf="interestedPetInfo.breed">{{ interestedPetInfo.breed }}</p>
+        </div>
+
+        <div class="lp-pet-facts">
+          <div class="lp-fact-row">
+            <span>Guardian</span>
+            <strong>{{ interestedPetInfo.ownerName || 'Community Member' }}</strong>
+          </div>
+          <div class="lp-fact-row">
+            <span>Age</span>
+            <strong>
+              {{ interestedPetInfo.ageInYear || 0 }} yr · {{ interestedPetInfo.ageInMonth || 0 }} mo
+            </strong>
+          </div>
+          <div class="lp-fact-row" *ngIf="interestedPetInfo.location">
+            <span>Location</span>
+            <strong>{{ interestedPetInfo.location }}</strong>
+          </div>
+          <div class="lp-fact-row">
+            <span>Status</span>
+            <span
+              class="lp-status-chip"
+              [class.adopted]="interestedPetInfo.adopted === 'true'"
+            >
+              {{ interestedPetInfo.adopted === 'true' ? 'Adopted' : 'Available' }}
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="interestedPetInfo.searchTags?.length" class="lp-pet-tags">
+          <span *ngFor="let tag of interestedPetInfo.searchTags" class="lp-pet-tag">
+            {{ tag }}
+          </span>
+        </div>
       </div>
-    </div>
-  </div>
-  <div *ngIf="checkSameUserAdoption">
-    You cannot adopt this pet as this pet is
-    <span style="font-weight: bold">up for adoption </span>by your credentials.
-  </div>
 
-  <div class="user-info">
-    <form
-      [formGroup]="userInfoFormGroup"
-      (ngSubmit)="submitUserInfo(userInfoFormGroup.value)"
-    >
-      <p style="margin-bottom: 10px; font-weight: bold">
-        Fill in the necessary information
-      </p>
-      <mat-divider style="margin-bottom: 10px"> </mat-divider>
-      <mat-form-field appearance="outline">
-        <mat-label>Name</mat-label>
-        <input matInput placeholder="name" formControlName="name" required />
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>phone number</mat-label>
-        <input
-          matInput
-          placeholder="phone number"
-          formControlName="phoneNumber"
-          required
-        />
-      </mat-form-field>
+      <!-- Empty / No Pet Selected -->
+      <div *ngIf="!checkSameUserAdoption && !interestedPetInfo?.petPictureURL" class="lp-empty-pet">
+        <mat-icon>pets</mat-icon>
+        <h3>No pet selected yet</h3>
+        <p>Please browse available companions and choose one to send an adoption inquiry.</p>
+        <a routerLink="/all-pets" class="lp-btn-secondary">Browse Pets</a>
+      </div>
 
-      <mat-form-field appearance="outline">
-        <mat-label>near by landmark</mat-label>
-        <input
-          matInput
-          placeholder="landmark"
-          formControlName="landmark"
-          required
-        />
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>city</mat-label>
-        <input matInput placeholder="city" formControlName="city" required />
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>message</mat-label>
-        <textarea
-          style="height: 100px"
-          matInput
-          required
-          formControlName="query"
-        ></textarea>
-      </mat-form-field>
-      <button
-        mat-raised-button
-        class="mat-raised-green-button"
-        [disabled]="!userInfoFormGroup.valid || checkSameUserAdoption"
+      <!-- Same User Warning -->
+      <div *ngIf="checkSameUserAdoption" class="lp-same-user-warn">
+        <mat-icon>info</mat-icon>
+        <div>
+          <strong>This is your own listing</strong>
+          <p>
+            You cannot send an adoption request for a pet that was listed using your account.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Adoption Request Form -->
+    <section class="user-info">
+      <div class="lp-form-head">
+        <h2>Fill in the necessary information</h2>
+        <p>The guardian will contact you on the phone number provided below.</p>
+      </div>
+
+      <div *ngIf="submittedSuccess" class="lp-success-banner" role="status">
+        <mat-icon>check_circle</mat-icon>
+        <div>
+          <strong>Adoption request sent!</strong>
+          <span>The pet guardian has been notified and will reach out to you soon.</span>
+        </div>
+      </div>
+
+      <form
+        class="lp-interest-form"
+        [formGroup]="userInfoFormGroup"
+        (ngSubmit)="submitUserInfo(userInfoFormGroup.value)"
       >
-        <mat-spinner *ngIf="isLoading"> </mat-spinner>
-        SUBMIT
-      </button>
-    </form>
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <mat-icon matPrefix class="lp-input-icon">person_outline</mat-icon>
+          <input
+            matInput
+            placeholder="Your full name"
+            formControlName="name"
+            required
+          />
+          <mat-error *ngIf="name.hasError('required')">
+            Full name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <mat-icon matPrefix class="lp-input-icon">call</mat-icon>
+          <input
+            matInput
+            type="tel"
+            placeholder="10-digit mobile number"
+            formControlName="phoneNumber"
+            required
+          />
+          <mat-error *ngIf="phoneNumber.hasError('required')">
+            Phone number is required
+          </mat-error>
+          <mat-error *ngIf="phoneNumber.hasError('minlength') || phoneNumber.hasError('maxlength')">
+            Please enter a valid 10-digit phone number
+          </mat-error>
+        </mat-form-field>
+
+        <div class="lp-two-col">
+          <mat-form-field appearance="outline">
+            <mat-label>Nearby Landmark</mat-label>
+            <mat-icon matPrefix class="lp-input-icon">place</mat-icon>
+            <input
+              matInput
+              placeholder="e.g. Near Paud Road"
+              formControlName="landmark"
+              required
+            />
+            <mat-error *ngIf="landmark.hasError('required')">
+              Landmark is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>City</mat-label>
+            <mat-icon matPrefix class="lp-input-icon">location_city</mat-icon>
+            <input
+              matInput
+              placeholder="e.g. Pune"
+              formControlName="city"
+              required
+            />
+            <mat-error *ngIf="city.hasError('required')">
+              City is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Message to Guardian</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            required
+            placeholder="Introduce yourself, share your home setup, or ask about vaccinations and temperament..."
+            formControlName="query"
+          ></textarea>
+          <mat-error *ngIf="query.hasError('required')">
+            Please include a short message
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          type="submit"
+          class="lp-submit-btn mat-raised-green-button"
+          [disabled]="!userInfoFormGroup.valid || checkSameUserAdoption || isLoading"
+        >
+          <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+          <mat-icon *ngIf="!isLoading">favorite</mat-icon>
+          <span>{{ isLoading ? 'Sending Request...' : 'Send Adoption Request' }}</span>
+        </button>
+
+        <p class="lp-privacy-note">
+          Your phone number is shared only with this pet's guardian to coordinate the adoption.
+        </p>
+      </form>
+    </section>
   </div>
 </div>

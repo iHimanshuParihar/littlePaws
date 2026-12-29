@@ -1,44 +1,273 @@
-.adoption-status-container {
-  display: flex;
-  gap: 5px;
-  flex-direction: column;
+.put-for-adoption-pets-data-container {
+  width: 100%;
+  padding: 26px;
+  background: var(--lp-surface);
+  border: 1px solid var(--lp-border);
+  border-radius: 26px;
+  box-shadow: var(--lp-shadow-md);
+}
 
-  span {
-    font-weight: bold;
+.lp-listings-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  h2 {
+    font-size: 24px;
+    margin: 2px 0 0;
   }
 }
-.mat-raised-green-button {
-  white-space: pre-wrap !important;
+
+.lp-listings-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lp-sage);
 }
 
-.put-for-adoption-pets-data-container {
-  min-width: 350px;
-  padding: 10px;
-  border: 1px solid lightgray;
-  border-radius: 4px;
-  width: 390px;
-  /* backdrop-filter: blur(10px); */
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+.lp-listings-count {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--lp-bg-soft);
+  border: 1px solid var(--lp-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lp-ink-soft);
+  white-space: nowrap;
 }
 
-.gray-border {
-  border: none;
-  border-top: 2px solid green;
-  border-radius: 4px;
+.issue-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--lp-bg-soft);
+  border: 1px solid var(--lp-border);
+  font-size: 13px;
+  color: var(--lp-muted);
+  margin-bottom: 18px;
+
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+    color: var(--lp-primary);
+    flex-shrink: 0;
+  }
+
+  a {
+    color: var(--lp-sage);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
-.green-border {
-  border: none;
-  border-top: 2px solid lightgray;
-  border-radius: 4px;
+.lp-listings-stack {
+  display: flex;
+  flex-direction: column;
 }
 
-button {
-  /* font-size: 2vw !important; */
+.lp-listings-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-@media only screen and (max-width: 500px) {
+
+.lp-listing-panel {
+  border-radius: 18px !important;
+  border: 1px solid var(--lp-border) !important;
+  box-shadow: var(--lp-shadow-sm) !important;
+  overflow: hidden;
+
+  ::ng-deep .mat-expansion-panel-header {
+    height: auto !important;
+    min-height: 70px;
+    padding: 10px 18px !important;
+  }
+}
+
+.lp-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+  min-width: 0;
+}
+
+.lp-panel-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--lp-border);
+  flex-shrink: 0;
+}
+
+.lp-panel-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 13.5px;
+    color: var(--lp-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.lp-panel-id {
+  font-size: 11.5px;
+  color: var(--lp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+}
+
+.lp-panel-status-wrap {
+  flex-grow: 0 !important;
+  margin-right: 8px;
+}
+
+.lp-status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #eaf5ef;
+  color: #1f5c45;
+  white-space: nowrap;
+
+  &.adopted {
+    background: var(--lp-bg-soft);
+    color: var(--lp-muted);
+  }
+}
+
+.lp-panel-body {
+  display: flex;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lp-border);
+  align-items: center;
+}
+
+.lp-body-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--lp-border);
+  flex-shrink: 0;
+}
+
+.lp-body-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-body-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+
+  span {
+    color: var(--lp-muted);
+  }
+
+  strong {
+    color: var(--lp-ink);
+  }
+}
+
+.lp-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.lp-action-primary,
+.lp-action-secondary {
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  height: 36px;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px !important;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.lp-listings-empty {
+  text-align: center;
+  padding: 44px 20px;
+  border-radius: 18px;
+  background: var(--lp-bg-soft);
+  border: 1px dashed var(--lp-border-strong);
+
+  h3 {
+    font-size: 20px;
+    margin: 12px 0 6px;
+  }
+
+  p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--lp-muted);
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+.lp-empty-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--lp-surface);
+  border: 1px solid var(--lp-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+    color: var(--lp-primary);
+  }
+}
+
+@media (max-width: 560px) {
   .put-for-adoption-pets-data-container {
-    width: 340px;
+    padding: 20px 16px;
+  }
+  .lp-panel-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lp-body-img {
+    width: 100%;
+    height: 180px;
   }
 }

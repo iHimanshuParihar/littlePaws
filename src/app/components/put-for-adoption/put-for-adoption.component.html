@@ -1,185 +1,246 @@
-<div class="put-adoption-main">
-  <div class="put-for-adoption-main-container">
-    <mat-card class="form-card">
-      <p>Pet info</p>
-      <mat-divider></mat-divider>
+<div class="lp-list-page lp-reveal">
+  <!-- Editorial Header -->
+  <header class="lp-list-hero">
+    <span class="lp-eyebrow">Rehome Responsibly</span>
+    <h1>List a Pet for Adoption</h1>
+    <p>
+      Create a free listing with clear details, location tags, and a bright photo so compassionate local families can discover your pet quickly.
+    </p>
+    <div class="lp-trust-pills">
+      <span><mat-icon>verified</mat-icon> Free forever</span>
+      <span><mat-icon>notifications_active</mat-icon> Instant adopter alerts</span>
+      <span><mat-icon>edit_note</mat-icon> Update status anytime</span>
+    </div>
+  </header>
 
-      <!--  id uid , OwnerName, age, spayed, image, phoneNumber, date, tags -->
-      <form
-        [formGroup]="putForAdoptionPetInfo"
-        style="margin-top: 20px"
-        (ngSubmit)="putForAdoption(putForAdoptionPetInfo.value)"
-      >
-        <mat-form-field appearance="outline">
-          <mat-label>owner name</mat-label>
-          <input
-            matInput
-            required
-            type="text"
-            name="ownerName"
-            formControlName="ownerName"
-            [formControl]="ownerName"
-          />
-          <mat-error *ngIf="ownerName.hasError('required')"
-            >name is required</mat-error
-          >
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>phone number</mat-label>
-          <input
-            matInput
-            required
-            type="phone"
-            name="phoneNumber"
-            formControlName="phoneNumber"
-            [formControl]="phoneNumber"
-          />
-          <mat-error *ngIf="phoneNumber.hasError('required')"
-            >phone number is required</mat-error
-          >
-          <mat-error *ngIf="phoneNumber.hasError('maxLength')">
-            phone number must be 10 digit
-          </mat-error>
-        </mat-form-field>
-        <div class="">
-          <mat-radio-group
-            required
-            class="radio-button-container"
-            color="primary"
-            formControlName="catOrDog"
-            [(ngModel)]="checkedRadioButton"
-          >
-            <mat-radio-button
-              *ngFor="let v of dogOrCatObject"
-              [value]="v.value"
-              [checked]="v.checked"
-            >
-              {{ v.value }}
-            </mat-radio-button>
-          </mat-radio-group>
-        </div>
-        <div class="age-container">
-          <mat-form-field appearance="outline">
-            <mat-label>age / year</mat-label>
-            <mat-select
-              [(ngModel)]="selectedYear"
-              formControlName="ageInYear"
-              required
-            >
-              <mat-option *ngFor="let year of year" [value]="year">
-                {{ year }}
-              </mat-option>
-            </mat-select>
-            <mat-hint> pets age </mat-hint>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>age / month</mat-label>
-            <mat-select
-              required
-              [(ngModel)]="selectedMonth"
-              formControlName="ageInMonth"
-            >
-              <mat-option *ngFor="let month of month" [value]="month">
-                {{ month }}
-              </mat-option>
-            </mat-select>
-            <mat-hint>eg: 4 years 3 months </mat-hint>
-          </mat-form-field>
+  <!-- Two-Column Workspace -->
+  <div class="put-adoption-main">
+    <!-- Left Form Card -->
+    <div class="put-for-adoption-main-container">
+      <div class="form-card">
+        <div class="lp-form-header">
+          <div>
+            <span class="lp-form-step">
+              {{ updateButtonVisible ? 'Editing Listing' : 'New Listing' }}
+            </span>
+            <h2>{{ updateButtonVisible ? 'Update Pet Details' : 'Pet Information' }}</h2>
+          </div>
+          <span *ngIf="updateButtonVisible" class="lp-edit-pill">Edit mode</span>
         </div>
 
-        <mat-form-field appearance="outline" style="margin-bottom: 20px">
-          <mat-label>search tags</mat-label>
-          <mat-chip-list #chipList>
-            <mat-chip *ngFor="let tag of tags" (removed)="remove(tag)">
-              {{ tag }}
-              <button matChipRemove>
-                <mat-icon>cancel</mat-icon>
-              </button>
-            </mat-chip>
+        <form
+          [formGroup]="putForAdoptionPetInfo"
+          (ngSubmit)="putForAdoption(putForAdoptionPetInfo.value)"
+          class="lp-listing-form"
+        >
+          <mat-form-field appearance="outline">
+            <mat-label>Guardian Name</mat-label>
+            <mat-icon matPrefix class="lp-input-icon">person_outline</mat-icon>
             <input
-              placeholder="New tag..."
-              #tagInput
-              [formControl]="searchTags"
-              formControlName="searchTags"
-              [matAutocomplete]="auto"
-              [matChipInputFor]="chipList"
-              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-              (matChipInputTokenEnd)="add($event)"
+              matInput
+              required
+              type="text"
+              name="ownerName"
+              placeholder="Your full name"
+              formControlName="ownerName"
+              [formControl]="ownerName"
             />
-          </mat-chip-list>
-          <mat-autocomplete
-            #auto="matAutocomplete"
-            (optionSelected)="selected($event)"
-          >
-            <mat-option *ngFor="let tag of filteredTags | async" [value]="tag">
-              {{ tag }}
-            </mat-option>
-          </mat-autocomplete>
-          <mat-hint>
-            important* , please add precise search tags which are applicable to
-            the pet for eg : cat, female, white, kharadi etc.
-          </mat-hint>
-        </mat-form-field>
-        <mat-divider></mat-divider>
-        <div class="file-upload-container">
-          <input
-            type="file"
-            #petPictureURL
-            (change)="onFileSelected($event)"
-            name="petPictureURL"
-            formControlName="petPictureURL"
-          />
-          <!-- <p class="custom-mat-hint">upload pet's image</p> -->
-        </div>
+            <mat-error *ngIf="ownerName.hasError('required')">
+              Guardian name is required
+            </mat-error>
+          </mat-form-field>
 
-        <button
-          *ngIf="!updateButtonVisible"
-          mat-raised-button
-          class="mat-raised-green-button"
-          style="margin-top: 25px"
-          [disabled]="isDisabled()"
-        >
-          <mat-spinner *ngIf="isSpinnerLoading"></mat-spinner>
-          SUBMIT
-        </button>
-        <button
-          *ngIf="updateButtonVisible"
-          mat-raised-button
-          color="primary"
-          style="margin-top: 25px"
-          [disabled]="isDisabled()"
-        >
-          <mat-spinner *ngIf="isSpinnerLoading"></mat-spinner>
-          UPDATE
-        </button>
-        <button
-          mat-raised-button
-          color="accent"
-          style="
-            display: flex;
-            text-align: center;
-            justify-content: center;
-            align-items: center;
-            height: 30px;
-            border: none;
-            border-radius: 4px;
-            margin-top: 5px;
-          "
-          type="reset"
-          (click)="reset()"
-        >
-          RESET
-        </button>
-        <p style="text-align: center">{{ isUploadingImageText }}</p>
-      </form>
-    </mat-card>
-  </div>
-  <div class="put-for-adoption-user-data-container">
-    <app-pet-info
-      [petsData]="allPetsData"
-      (updatePetsInfoData)="updatePetsInfo($event)"
-      (changeStatus)="changeAdoptionStatus($event)"
-    ></app-pet-info>
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <mat-icon matPrefix class="lp-input-icon">call</mat-icon>
+            <input
+              matInput
+              required
+              type="tel"
+              name="phoneNumber"
+              placeholder="10-digit mobile number"
+              formControlName="phoneNumber"
+              [formControl]="phoneNumber"
+            />
+            <mat-error *ngIf="phoneNumber.hasError('required')">
+              Phone number is required
+            </mat-error>
+            <mat-error *ngIf="phoneNumber.hasError('minlength') || phoneNumber.hasError('maxlength')">
+              Please enter a valid 10-digit phone number
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Species Selector Pills -->
+          <div class="lp-field-group">
+            <label class="lp-field-label">Species</label>
+            <mat-radio-group
+              required
+              class="radio-button-container"
+              color="primary"
+              formControlName="catOrDog"
+              [(ngModel)]="checkedRadioButton"
+            >
+              <mat-radio-button
+                *ngFor="let v of dogOrCatObject"
+                [value]="v.value"
+                [checked]="v.checked"
+                class="lp-species-radio"
+              >
+                {{ v.value | titlecase }}
+              </mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+          <!-- Age Row -->
+          <div class="age-container">
+            <mat-form-field appearance="outline">
+              <mat-label>Age (Years)</mat-label>
+              <mat-select
+                [(ngModel)]="selectedYear"
+                formControlName="ageInYear"
+                required
+              >
+                <mat-option *ngFor="let y of year" [value]="y">
+                  {{ y }} {{ y === '1' ? 'year' : 'years' }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Age (Months)</mat-label>
+              <mat-select
+                required
+                [(ngModel)]="selectedMonth"
+                formControlName="ageInMonth"
+              >
+                <mat-option *ngFor="let m of month" [value]="m">
+                  {{ m }} {{ m === '1' ? 'month' : 'months' }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Search Tags -->
+          <mat-form-field appearance="outline" class="lp-tags-field">
+            <mat-label>Search Tags</mat-label>
+            <mat-chip-list #chipList>
+              <mat-chip
+                *ngFor="let tag of tags"
+                (removed)="remove(tag)"
+                class="lp-tag-chip"
+              >
+                {{ tag }}
+                <button matChipRemove type="button" aria-label="Remove tag">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip>
+              <input
+                placeholder="Add tags (e.g. kothrud, vaccinated, indie)"
+                #tagInput
+                [formControl]="searchTags"
+                formControlName="searchTags"
+                [matAutocomplete]="auto"
+                [matChipInputFor]="chipList"
+                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                (matChipInputTokenEnd)="add($event)"
+              />
+            </mat-chip-list>
+            <mat-autocomplete
+              #auto="matAutocomplete"
+              (optionSelected)="selected($event)"
+            >
+              <mat-option *ngFor="let tag of filteredTags | async" [value]="tag">
+                {{ tag }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-hint>
+              Add helpful tags like locality, gender, coat color, and vaccination status.
+            </mat-hint>
+          </mat-form-field>
+
+          <!-- Photo Upload Dropzone -->
+          <div class="lp-field-group lp-upload-group">
+            <label class="lp-field-label">Pet Photo</label>
+            <div class="file-upload-container" [class.has-file]="previewUrl">
+              <input
+                type="file"
+                id="lpPetPhotoInput"
+                accept="image/*"
+                #petPictureURL
+                (change)="onFileSelected($event)"
+                name="petPictureURL"
+                formControlName="petPictureURL"
+                class="lp-file-input"
+              />
+
+              <label for="lpPetPhotoInput" class="lp-upload-label">
+                <ng-container *ngIf="!previewUrl">
+                  <span class="lp-upload-icon">
+                    <mat-icon>add_photo_alternate</mat-icon>
+                  </span>
+                  <strong>Click to upload a clear photo</strong>
+                  <span>JPG or PNG in good daylight works best</span>
+                </ng-container>
+
+                <ng-container *ngIf="previewUrl">
+                  <img [src]="previewUrl" alt="Selected pet preview" class="lp-preview-img" />
+                  <div class="lp-preview-meta">
+                    <strong>{{ selectedFileName || 'Photo selected' }}</strong>
+                    <span class="lp-upload-status" [class.done]="disable && !isSpinnerLoading">
+                      {{ isUploadingImageText || (disable ? 'Ready to submit' : 'Tap to replace') }}
+                    </span>
+                  </div>
+                </ng-container>
+              </label>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="lp-form-actions">
+            <button
+              *ngIf="!updateButtonVisible"
+              mat-raised-button
+              type="submit"
+              class="lp-submit-btn mat-raised-green-button"
+              [disabled]="isDisabled()"
+            >
+              <mat-spinner *ngIf="isSpinnerLoading" diameter="20"></mat-spinner>
+              <mat-icon *ngIf="!isSpinnerLoading">pets</mat-icon>
+              <span>{{ isSpinnerLoading ? 'Uploading...' : 'Submit Listing' }}</span>
+            </button>
+
+            <button
+              *ngIf="updateButtonVisible"
+              mat-raised-button
+              type="submit"
+              color="primary"
+              class="lp-submit-btn"
+              [disabled]="isDisabled()"
+            >
+              <mat-spinner *ngIf="isSpinnerLoading" diameter="20"></mat-spinner>
+              <mat-icon *ngIf="!isSpinnerLoading">save</mat-icon>
+              <span>{{ isSpinnerLoading ? 'Updating...' : 'Update Listing' }}</span>
+            </button>
+
+            <button
+              type="reset"
+              class="lp-reset-btn"
+              (click)="reset()"
+            >
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Your Listings Panel -->
+    <div class="put-for-adoption-user-data-container">
+      <app-pet-info
+        [petsData]="allPetsData"
+        (updatePetsInfoData)="updatePetsInfo($event)"
+        (changeStatus)="changeAdoptionStatus($event)"
+      ></app-pet-info>
+    </div>
   </div>
 </div>

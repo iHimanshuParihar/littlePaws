@@ -74,7 +74,67 @@ export class DatabaseService implements OnInit {
     });
   }
 
+  isDemoMode(): boolean {
+    return localStorage.getItem('isDemoMode') === 'true';
+  }
+
+  private demoUserListings: any[] = [
+    {
+      documentID: 'DEMO-101',
+      ownerName: 'Demo Guardian',
+      phoneNumber: '9823011204',
+      ageInYear: '1',
+      ageInMonth: '4',
+      date: '2026-12-26',
+      petPictureURL: 'assets/images/sample_pets/dog_bruno.jpg',
+      searchTags: ['indie', 'friendly', 'vaccinated', 'kothrud'],
+      catOrDog: 'dog',
+      adopted: 'false',
+      uid: 'demo-user',
+    },
+    {
+      documentID: 'DEMO-102',
+      ownerName: 'Demo Guardian',
+      phoneNumber: '9823011204',
+      ageInYear: '0',
+      ageInMonth: '10',
+      date: '2026-12-22',
+      petPictureURL: 'assets/images/sample_pets/other_coco_rabbit.jpg',
+      searchTags: ['rabbit', 'gentle', 'indoor', 'aundh'],
+      catOrDog: 'other',
+      adopted: 'false',
+      uid: 'demo-user',
+    },
+  ];
+
+  private demoNotifications: any[] = [
+    {
+      interestedUserID: 'DEMO-REQ-1',
+      name: 'Riya Sharma',
+      phoneNumber: '9850123456',
+      city: 'Pune',
+      landmark: 'Near Paud Road, Kothrud',
+      query: 'Hi! We have a fenced balcony and would love to meet Bruno this weekend.',
+      date: '2026-12-28 11:20',
+      petPictureURL: 'assets/images/sample_pets/dog_bruno.jpg',
+    },
+    {
+      interestedUserID: 'DEMO-REQ-2',
+      name: 'Kabir Mehta',
+      phoneNumber: '9765432109',
+      city: 'Pune',
+      landmark: 'Baner High Street',
+      query: 'Is Coco litter-trained? We have cared for rabbits before and have a quiet indoor space.',
+      date: '2026-12-27 17:45',
+      petPictureURL: 'assets/images/sample_pets/other_coco_rabbit.jpg',
+    },
+  ];
+
   async getAllData(tags: string[], catOrDogFilter: string) {
+    if (this.isDemoMode()) {
+      this.allPetsDataSubject.next([]);
+      return;
+    }
     let allQ = query(collection(this.fStore_, 'petsForAdoption'));
     let docsSnap;
     let q;
@@ -126,6 +186,18 @@ export class DatabaseService implements OnInit {
   }
 
   async addPetForAdoption(petInfo: any) {
+    if (this.isDemoMode()) {
+      const entry = {
+        ...petInfo,
+        documentID: 'DEMO-' + Math.floor(200 + Math.random() * 799),
+        adopted: 'false',
+        uid: 'demo-user',
+      };
+      this.demoUserListings = [entry, ...this.demoUserListings];
+      this.allPutForAdoptionPetsData.next(this.demoUserListings);
+      this.openSnackBar('Demo Mode: listing preview added locally');
+      return true;
+    }
     const docRef = await addDoc(collection(this.fStore_, 'petsForAdoption'), {
       ownerName: petInfo.ownerName,
       phoneNumber: petInfo.phoneNumber,
@@ -146,6 +218,10 @@ export class DatabaseService implements OnInit {
   }
 
   async fetchAllPetsForUser() {
+    if (this.isDemoMode()) {
+      this.allPutForAdoptionPetsData.next(this.demoUserListings);
+      return this.demoUserListings;
+    }
     let fetchedPetsInfo: petsInfo[] = [];
     const q = query(
       collection(this.fStore_, 'petsForAdoption'),
@@ -177,6 +253,10 @@ export class DatabaseService implements OnInit {
   }
 
   async addContactUsInfo(data: any) {
+    if (this.isDemoMode()) {
+      this.openSnackBar('Demo Mode: message simulated locally');
+      return false;
+    }
     const docRef = await addDoc(
       collection(this.fStore_, 'contactFormInfo'),
       data
@@ -190,9 +270,18 @@ export class DatabaseService implements OnInit {
         console.log(error);
         return false;
       });
+    return docRef;
   }
 
   async updateAdoptionStatus(id: string, status: string) {
+    if (this.isDemoMode()) {
+      this.demoUserListings = this.demoUserListings.map((p) =>
+        p.documentID === id ? { ...p, adopted: status } : p
+      );
+      this.allPutForAdoptionPetsData.next(this.demoUserListings);
+      this.openSnackBar('Demo Mode: status updated locally');
+      return;
+    }
     const docRef = doc(this.fStore_, 'petsForAdoption', id);
     await updateDoc(docRef, {
       adopted: status,
@@ -209,6 +298,14 @@ export class DatabaseService implements OnInit {
   }
 
   async updatePetsInfo(data: any, id: string) {
+    if (this.isDemoMode()) {
+      this.demoUserListings = this.demoUserListings.map((p) =>
+        p.documentID === id ? { ...p, ...data, documentID: id } : p
+      );
+      this.allPutForAdoptionPetsData.next(this.demoUserListings);
+      this.openSnackBar('Demo Mode: listing updated locally');
+      return;
+    }
     console.log('ippp', data);
     const docRef = doc(this.fStore_, 'petsForAdoption', id);
     await updateDoc(docRef, {
@@ -242,6 +339,11 @@ export class DatabaseService implements OnInit {
   }
 
   async fetchInterestedUsers() {
+    if (this.isDemoMode()) {
+      this.checkForNotificationChange(this.demoNotifications.length);
+      this.allNotificationsSubject.next(this.demoNotifications);
+      return this.demoNotifications.length;
+    }
     let allNotifications: any = [];
     let allData: any;
     const q = query(
@@ -294,6 +396,10 @@ export class DatabaseService implements OnInit {
     });
   }
   async addInterestedUserInfo(data: any) {
+    if (this.isDemoMode()) {
+      this.openSnackBar('Demo Mode: adoption request simulated locally');
+      return;
+    }
     const docRef = await addDoc(
       collection(this.fStore_, 'interestedUsersInfo'),
       data
@@ -310,6 +416,11 @@ export class DatabaseService implements OnInit {
       });
   }
   getEmail() {
+    if (this.isDemoMode()) {
+      const demoEmail = localStorage.getItem('email') || 'demo@littlepaws.com';
+      this.currentUserEmail.next(demoEmail);
+      return;
+    }
     getAuth().onAuthStateChanged((user) => {
       this.currentUserEmail.next(String(user?.email));
       return user?.email;

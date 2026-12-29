@@ -1,100 +1,171 @@
+<div class="lp-care-page lp-reveal">
+  <!-- Editorial Header -->
+  <header class="lp-care-hero">
+    <span class="lp-eyebrow">Preventive Health &amp; Nutrition</span>
+    <h1>Pet Care &amp; Vaccination Guide</h1>
+    <p>
+      A practical reference schedule for dogs and cats covering core &amp; non-core vaccines, deworming timelines, daily care essentials, and verified veterinary sources.
+    </p>
+  </header>
 
-<h1>Dog Vaccination Details</h1>
-<hr><br>
+  <!-- Core vs Non-Core Legend -->
+  <div class="lp-legend-grid">
+    <div class="lp-legend-card core">
+      <span class="lp-badge-core">Core Vaccines</span>
+      <h3>Essential for Every Pet</h3>
+      <p>Protect against severe, widespread, or fatal diseases (such as Rabies, Parvovirus, Distemper, and Panleukopenia). Recommended regardless of indoor or outdoor lifestyle.</p>
+    </div>
+    <div class="lp-legend-card optional">
+      <span class="lp-badge-optional">Non-Core / Optional</span>
+      <h3>Lifestyle &amp; Regional</h3>
+      <p>Given based on boarding/kennel exposure, outdoor roaming, monsoon tick/water risks, and local prevalence. Always confirm with your licensed veterinarian.</p>
+    </div>
+  </div>
 
+  <!-- Dog Vaccination Table -->
+  <section class="lp-table-section" id="dogs">
+    <div class="lp-table-head">
+      <div>
+        <h2>Dog Vaccination Schedule</h2>
+        <p>Standard puppy &amp; adult immunization timelines. Note that DHPPiL is often administered as a combined 7-in-1 or 9-in-1 shot.</p>
+      </div>
+      <span class="lp-count-pill">10 Vaccines</span>
+    </div>
 
-<table mat-table [dataSource]="dataSource" style="width: 100%;" class="mat-elevation-z8">
-  
-    <!-- ID Column -->
-    <ng-container matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef> ID </th>
-      <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-    </ng-container>
-  
-    <!-- Vaccine Column -->
-    <ng-container matColumnDef="vaccine">
-      <th mat-header-cell *matHeaderCellDef> Vaccine </th>
-      <td mat-cell *matCellDef="let element"> {{element.vaccine}} </td>
-    </ng-container>
-  
-    <!-- Primary Dose for Puppy Column -->
-    <ng-container matColumnDef="primaryPuppy">
-      <th mat-header-cell *matHeaderCellDef> Primar Dose (Puppy)  </th>
-      <td mat-cell *matCellDef="let element"> {{element.primaryPuppy}} </td>
-    </ng-container>
-  
-    <!-- Primary Dose For Adult Column -->
-    <ng-container matColumnDef="primaryAdult">
-      <th mat-header-cell *matHeaderCellDef> Primar Dose (Adult)   </th>
-      <td mat-cell *matCellDef="let element"> {{element.primaryAdult}} </td>
-    </ng-container>
+    <div class="lp-table-scroll">
+      <table mat-table [dataSource]="dataSource" class="lp-mat-table">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-id">{{ element.id }}</td>
+        </ng-container>
 
-        <!-- Booster Column -->
+        <ng-container matColumnDef="vaccine">
+          <th mat-header-cell *matHeaderCellDef>Vaccine</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-vaccine">
+            <strong>{{ element.vaccine }}</strong>
+            <span [class]="element.category === 'Core' ? 'lp-chip-core' : 'lp-chip-opt'">
+              {{ element.category }}
+            </span>
+          </td>
+        </ng-container>
 
-    <ng-container matColumnDef="booster">
-        <th mat-header-cell *matHeaderCellDef> Boosters </th>
-        <td mat-cell *matCellDef="let element"> {{element.booster}} </td>
-      </ng-container>
+        <ng-container matColumnDef="primaryPuppy">
+          <th mat-header-cell *matHeaderCellDef>Primary Dose (Puppy)</th>
+          <td mat-cell *matCellDef="let element">{{ element.primaryPuppy }}</td>
+        </ng-container>
 
-          <!-- Recomendation Column -->
+        <ng-container matColumnDef="primaryAdult">
+          <th mat-header-cell *matHeaderCellDef>Primary Dose (Adult)</th>
+          <td mat-cell *matCellDef="let element">{{ element.primaryAdult }}</td>
+        </ng-container>
 
-      <ng-container matColumnDef="Recommndation">
-        <th mat-header-cell *matHeaderCellDef> Recomendation </th>
-        <td mat-cell *matCellDef="let element"> {{element.Recommndation}} </td>
-      </ng-container>
-  
-    <tr mat-header-row *matHeaderRowDef="header"></tr>
-    <tr mat-row *matRowDef="let row; columns: header;"></tr>
-  </table>
-  
-  
-<br>
-<h1>Cat Vaccination Details</h1>
-<hr><br>
+        <ng-container matColumnDef="booster">
+          <th mat-header-cell *matHeaderCellDef>Boosters</th>
+          <td mat-cell *matCellDef="let element">{{ element.booster }}</td>
+        </ng-container>
 
+        <ng-container matColumnDef="Recommndation">
+          <th mat-header-cell *matHeaderCellDef>Clinical Notes</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-notes">{{ element.Recommndation }}</td>
+        </ng-container>
 
-<table mat-table [dataSource]="dataSource2" style="width: 100%;" class="mat-elevation-z8 cat-container">
-  
-    <!-- ID Column -->
-    <ng-container matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef> ID </th>
-      <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-    </ng-container>
-  
-    <!-- Vaccine Column -->
-    <ng-container matColumnDef="vaccine">
-      <th mat-header-cell *matHeaderCellDef> Vaccine </th>
-      <td mat-cell *matCellDef="let element"> {{element.vaccine}} </td>
-    </ng-container>
-  
-    <!-- Primary Dose for Puppy Column -->
-    <ng-container matColumnDef="primaryPuppy">
-      <th mat-header-cell *matHeaderCellDef> Primar Dose (Puppy)  </th>
-      <td mat-cell *matCellDef="let element"> {{element.primaryPuppy}} </td>
-    </ng-container>
-  
-    <!-- Primary Dose For Adult Column -->
-    <ng-container matColumnDef="primaryAdult">
-      <th mat-header-cell *matHeaderCellDef> Primar Dose (Adult)   </th>
-      <td mat-cell *matCellDef="let element"> {{element.primaryAdult}} </td>
-    </ng-container>
+        <tr mat-header-row *matHeaderRowDef="header"></tr>
+        <tr mat-row *matRowDef="let row; columns: header"></tr>
+      </table>
+    </div>
+  </section>
 
-        <!-- Booster Column -->
+  <!-- Cat Vaccination Table -->
+  <section class="lp-table-section" id="cats">
+    <div class="lp-table-head">
+      <div>
+        <h2>Cat Vaccination Schedule</h2>
+        <p>Standard kitten &amp; adult immunization guidelines (FVRCP covers Panleukopenia, Herpesvirus, and Calicivirus together).</p>
+      </div>
+      <span class="lp-count-pill">6 Vaccines</span>
+    </div>
 
-    <ng-container matColumnDef="booster">
-        <th mat-header-cell *matHeaderCellDef> Boosters </th>
-        <td mat-cell *matCellDef="let element"> {{element.booster}} </td>
-      </ng-container>
+    <div class="lp-table-scroll">
+      <table mat-table [dataSource]="dataSource2" class="lp-mat-table">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-id">{{ element.id }}</td>
+        </ng-container>
 
-          <!-- Recomendation Column -->
+        <ng-container matColumnDef="vaccine">
+          <th mat-header-cell *matHeaderCellDef>Vaccine</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-vaccine">
+            <strong>{{ element.vaccine }}</strong>
+            <span [class]="element.category === 'Core' ? 'lp-chip-core' : 'lp-chip-opt'">
+              {{ element.category }}
+            </span>
+          </td>
+        </ng-container>
 
-      <ng-container matColumnDef="Recommndation">
-        <th mat-header-cell *matHeaderCellDef> Recomendation </th>
-        <td mat-cell *matCellDef="let element"> {{element.Recommndation}} </td>
-      </ng-container>
-  
-    <tr mat-header-row *matHeaderRowDef="header"></tr>
-    <tr mat-row *matRowDef="let row; columns: header;"></tr>
-  </table>
-  
-  
+        <ng-container matColumnDef="primaryPuppy">
+          <th mat-header-cell *matHeaderCellDef>Primary Dose (Kitten)</th>
+          <td mat-cell *matCellDef="let element">{{ element.primaryPuppy }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="primaryAdult">
+          <th mat-header-cell *matHeaderCellDef>Primary Dose (Adult)</th>
+          <td mat-cell *matCellDef="let element">{{ element.primaryAdult }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="booster">
+          <th mat-header-cell *matHeaderCellDef>Boosters</th>
+          <td mat-cell *matCellDef="let element">{{ element.booster }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="Recommndation">
+          <th mat-header-cell *matHeaderCellDef>Clinical Notes</th>
+          <td mat-cell *matCellDef="let element" class="lp-cell-notes">{{ element.Recommndation }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="header"></tr>
+        <tr mat-row *matRowDef="let row; columns: header"></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Essential Daily Care Guides -->
+  <section class="lp-care-essentials">
+    <div class="lp-section-head">
+      <span class="lp-eyebrow">Beyond Vaccines</span>
+      <h2>Essential Care Checklist</h2>
+      <p>Four foundational habits that keep newly adopted dogs and cats happy, safe, and thriving.</p>
+    </div>
+
+    <div class="lp-essentials-grid">
+      <article *ngFor="let item of careGuides" class="lp-essential-card">
+        <span class="lp-essential-tag">{{ item.tag }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+        <ul>
+          <li *ngFor="let pt of item.points">{{ pt }}</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Verified Veterinary Sources -->
+  <section class="lp-sources-card">
+    <div class="lp-sources-head">
+      <span class="lp-eyebrow">Veterinary Sources</span>
+      <h2>References &amp; Clinical Disclaimer</h2>
+      <p>Compiled from globally recognized veterinary guidelines. Schedules vary by local epidemiology—always consult a registered veterinarian before administering any vaccine.</p>
+    </div>
+    <div class="lp-sources-grid">
+      <a
+        *ngFor="let s of sources"
+        [href]="s.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lp-source-item"
+      >
+        <strong>{{ s.name }} ↗</strong>
+        <span>{{ s.desc }}</span>
+      </a>
+    </div>
+  </section>
+</div>
